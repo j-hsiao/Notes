@@ -24,4 +24,6 @@ then
 		xterm*|rxvt*)
 			PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1";;
 	esac
+	export GLOBIGNORE=./:../
+	shopt -u dotglob
 fi
