@@ -16,6 +16,6 @@ gitalias() {
 
 	local fdiff='newest="$(git rev-list --all -1)"; '
 	fdiff+='readarray -t fnames < <(git diff --name-only @ "${newest}"); '
-	fdiff+='for fpath in "${fnames[@]}"; do GIT_PAGER=less LESS=" -RS" git diff @ "${newest}" "${fpath}"; done '
+	fdiff+='for fpath in "${fnames[@]}"; do GIT_PAGER=less LESS=" -RS" git diff @ "${newest}" -- "${fpath}"; done '
 	git config "${@:---local}" alias.fdiff '!'"bash -c '${fdiff//\'/\'\\\'\'}'"
 }
