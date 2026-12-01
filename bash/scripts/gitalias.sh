@@ -13,4 +13,9 @@ gitalias() {
 
 	# visual log of all commits
 	git config "${@:---local}" alias.vlog 'log --all --oneline --decorate --graph'
+
+	local fdiff='newest="$(git rev-list --all -1)"; '
+	fdiff+='readarray -t fnames < <(git diff --name-only @ "${newest}"); '
+	fdiff+='for fpath in "${fnames[@]}"; do GIT_PAGER=less LESS=" -RS" git diff @ "${newest}" "${fpath}"; done '
+	git config "${@:---local}" alias.fdiff '!'"bash -c '${fdiff//\'/\'\\\'\'}'"
 }
