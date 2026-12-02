@@ -1,257 +1,201 @@
 Contents
 -0- general
 -1- Tcl
-	-1.1- syntax
-	-1.2- procs
-	-1.3- variables
-		-1.3.0- scopes/namespaces
-		-1.3.1- lists
-		-1.3.2- arrays
-		-1.3.3- strings
-		-1.3.4- Associative Arrays
-		-1.3.5- dicts
-		-1.3.6- default variables
-	-1.4- looping
-	-1.5- branching
-	-1.6- packages
-	-1.7- error handling
-		-1.7.1- try
-		-1.7.2- bgerror
-	-1.9- Other Commands
-		-1.9.0- eval
-		-1.9.1- expr
-		-1.9.2- puts
-		-1.9.3- interp
-			-1.9.3.1- subinterp management
-			-1.9.3.2- aliases
-			-1.9.3.3- hiding
-			-1.9.3.4- sharing
-			-1.9.3.9- other
-		-1.9.4- incr
-		-1.9.5- io
-			-1.9.5.1- channels
-		-1.9.6- filesystems
-		-1.9.7- info
-		-1.9.8- wm
-		-1.9.9- after
-		-1.9.10- binary
-		-1.9.11- break
-		-1.9.12- catch
-		-1.9.13- return
-		-1.9.14- cd
-	-1.10- reference
-		-1.10.1- after
-		-1.10.2- append
-		-1.10.3- apply
-		-1.10.4- array
-		-1.10.5- bgerror
-		-1.10.6- binary
-		-1.10.7- break
-		-1.10.8- catch
-		-1.10.9- cd
-		-1.10.10- chan
-		-1.10.11- clock
-		-1.10.12- close
-		-1.10.13- concat
-		-1.10.14- continue
-		-1.10.15- dde
-		-1.10.16- dict
-		-1.10.17- encoding
-		-1.10.18- env
-		-1.10.19- eof
-		-1.10.20- error
-		-1.10.21- eval
-		-1.10.22- exec
-		-1.10.23- exit
-		-1.10.24- expr
-		-1.10.25- fblocked
-		-1.10.26- fconfigure
-		-1.10.27- fcopy
-		-1.10.28- file
-		-1.10.29- fileevent
-		-1.10.30- filename
-		-1.10.31- flush
-		-1.10.32- for
-		-1.10.33- foreach
-		-1.10.34- format
-		-1.10.35- gets
-		-1.10.36- glob
-		-1.10.37- global
-		-1.10.38- history
-		-1.10.39- http
-		-1.10.40- if
-		-1.10.41- incr
-		-1.10.42- info
-		-1.10.43- interp
-		-1.10.44- join
-		-1.10.45- lappend
-		-1.10.46- lassign
-		-1.10.47- lindex
-		-1.10.48- linsert
-		-1.10.49- list
-		-1.10.50- llength
-		-1.10.51- lmap
-		-1.10.52- load
-		-1.10.53- lrange
-		-1.10.54- lrepeat
-		-1.10.55- lreplace
-		-1.10.56- lreverse
-		-1.10.57- lsearch
-		-1.10.58- lset
-		-1.10.59- lsort
-		-1.10.60- memory
-		-1.10.61- my
-		-1.10.62- namespace
-		-1.10.63- next
-		-1.10.64- nextto
-		-1.10.65- open
-		-1.10.66- package
-		-1.10.67- pid
-		-1.10.68- platform
-		-1.10.69- proc
-		-1.10.70- puts
-		-1.10.71- pwd
-		-1.10.72- read
-		-1.10.73- regexp
-		-1.10.74- registry
-		-1.10.75- regsub
-		-1.10.76- rename
-		-1.10.77- return
-		-1.10.78- safe
-		-1.10.79- scan
-		-1.10.80- seek
-		-1.10.81- self
-		-1.10.82- set
-		-1.10.83- socket
-		-1.10.84- source
-		-1.10.85- split
-		-1.10.86- string
-		-1.10.87- subst
-		-1.10.88- switch
-		-1.10.89- tailcall
-		-1.10.90- tell
-		-1.10.91- throw
-		-1.10.92- time
-		-1.10.93- timerate
-		-1.10.94- tm
-		-1.10.95- trace
-		-1.10.96- transchan
-		-1.10.97- try
-		-1.10.98- unknown
-		-1.10.99- unload
-		-1.10.100- unset
-		-1.10.101- update
-		-1.10.102- uplevel
-		-1.10.103- upvar
-		-1.10.104- variable
-		-1.10.105- vwait
-		-1.10.106- while
-		-1.10.107- yield
-		-1.10.108- yieldto
-		-1.10.109- zlib
+-1.1- syntax
+-1.2- procs
+-1.3- variables
+-1.3.0- scopes/namespaces
+-1.3.0.1- ensembles
+-1.3.1- lists
+-1.3.2- mappings
+-1.3.3- strings
+-1.3.4- builtin variables
+-1.4- looping
+-1.5- branching
+-1.6- packages
+-1.7- error handling
+-1.7.1- try
+-1.7.2- bgerror
+-1.8- io
+-1.8.1- channels
+-1.8.2- filesystems
+-1.9- subprocesses
+-1.10- objects
+-1.x- reference
+-1.x.1- after
+-1.x.2- append
+-1.x.3- apply
+-1.x.4- array
+-1.x.5- bgerror
+-1.x.6- binary
+-1.x.7- break
+-1.x.8- catch
+-1.x.9- cd
+-1.x.10- chan
+-1.x.11- clock
+-1.x.12- close
+-1.x.13- concat
+-1.x.14- continue
+-1.x.15- dde
+-1.x.16- dict
+-1.x.17- encoding
+-1.x.18- env
+-1.x.19- eof
+-1.x.20- error
+-1.x.21- eval
+-1.x.22- exec
+-1.x.23- exit
+-1.x.24- expr
+-1.x.25- fblocked
+-1.x.26- fconfigure
+-1.x.27- fcopy
+-1.x.28- file
+-1.x.29- fileevent
+-1.x.30- filename
+-1.x.31- flush
+-1.x.32- for
+-1.x.33- foreach
+-1.x.34- format
+-1.x.35- gets
+-1.x.36- glob
+-1.x.37- global
+-1.x.38- history
+-1.x.39- http
+-1.x.40- if
+-1.x.41- incr
+-1.x.42- info
+-1.x.43- interp
+-1.x.43.1- subinterp management
+-1.x.43.2- aliases
+-1.x.43.3- hiding
+-1.x.43.4- sharing
+-1.x.43.9- other
+-1.x.44- join
+-1.x.45- lappend
+-1.x.46- lassign
+-1.x.47- lindex
+-1.x.48- linsert
+-1.x.49- list
+-1.x.50- llength
+-1.x.51- lmap
+-1.x.52- load
+-1.x.53- lrange
+-1.x.54- lrepeat
+-1.x.55- lreplace
+-1.x.56- lreverse
+-1.x.57- lsearch
+-1.x.58- lset
+-1.x.59- lsort
+-1.x.60- memory
+-1.x.61- my
+-1.x.62- namespace
+-1.x.63- next
+-1.x.64- nextto
+-1.x.65- open
+-1.x.66- package
+-1.x.67- pid
+-1.x.68- platform
+-1.x.69- proc
+-1.x.70- puts
+-1.x.71- pwd
+-1.x.72- read
+-1.x.73- regexp
+-1.x.74- registry
+-1.x.75- regsub
+-1.x.76- rename
+-1.x.77- return
+-1.x.78- safe
+-1.x.79- scan
+-1.x.80- seek
+-1.x.81- self
+-1.x.82- set
+-1.x.83- socket
+-1.x.84- source
+-1.x.85- split
+-1.x.86- string
+-1.x.87- subst
+-1.x.88- switch
+-1.x.89- tailcall
+-1.x.90- tell
+-1.x.91- throw
+-1.x.92- time
+-1.x.93- timerate
+-1.x.94- tm
+-1.x.95- trace
+-1.x.96- transchan
+-1.x.97- try
+-1.x.98- unknown
+-1.x.99- unload
+-1.x.100- unset
+-1.x.101- update
+-1.x.102- uplevel
+-1.x.103- upvar
+-1.x.104- variable
+-1.x.105- vwait
+-1.x.106- while
+-1.x.107- yield
+-1.x.108- yieldto
+-1.x.109- zlib
 -2- tk
-	-2.1- options
-		-2.1.0- values
-			-2.1.0.1- colors
-			-2.1.0.2- fonts
-			-2.1.0.3- screen distances
-			-2.1.0.4- images
-				-2.1.0.4.1- bitmap
-				-2.1.0.4.2- photo
-			-2.1.0.5- stipple
-			-2.1.0.6- indices
-		-2.1.1- generic options
-		-2.1.2- common options
-	-2.2- widgets
-		-2.2.1- Text
-		-2.2.2- Canvas
-			-2.2.2.1- options
-			-2.2.2.2- items
-				-2.2.2.2.1- arc
-				-2.2.2.2.2- bitmap
-				-2.2.2.2.3- image
-				-2.2.2.2.4- line
-				-2.2.2.2.5- oval
-				-2.2.2.2.6- polygon
-				-2.2.2.2.7- rectangle
-				-2.2.2.2.8- text
-				-2.2.2.2.9- window
-			-2.2.2.3- commands
-				-2.2.2.3.1- coordinates
-				-2.2.2.3.2- modify
-				-2.2.2.3.3- select
-				-2.2.2.3.x- others
-	-2.3- commands
-		-2.3.1- bind
-			-2.3.1.1- modifiers
-			-2.3.1.2- event types
-			-2.3.1.3- substitutions
-		-2.3.2- event
-			-2.3.2.1- event options
-			-2.3.2.2- Virtual Events
+-2.1- options
+-2.1.0- values
+-2.1.0.1- colors
+-2.1.0.2- fonts
+-2.1.0.3- screen distances
+-2.1.0.4- images
+-2.1.0.4.1- bitmap
+-2.1.0.4.2- photo
+-2.1.0.5- stipple
+-2.1.0.6- indices
+-2.1.1- generic options
+-2.1.2- common options
+-2.2- widgets
+-2.2.1- Text
+-2.2.2- Canvas
+-2.2.2.1- options
+-2.2.2.2- items
+-2.2.2.2.1- arc
+-2.2.2.2.2- bitmap
+-2.2.2.2.3- image
+-2.2.2.2.4- line
+-2.2.2.2.5- oval
+-2.2.2.2.6- polygon
+-2.2.2.2.7- rectangle
+-2.2.2.2.8- text
+-2.2.2.2.9- window
+-2.2.2.3- commands
+-2.2.2.3.1- coordinates
+-2.2.2.3.2- modify
+-2.2.2.3.3- select
+-2.2.2.3.x- others
+-2.3- commands
+-2.3.1- bind
+-2.3.1.1- modifiers
+-2.3.1.2- event types
+-2.3.1.3- substitutions
+-2.3.2- event
+-2.3.2.1- event options
+-2.3.2.2- Virtual Events
+-2.x- reference
+-2.x.1- wm
 -3- tkinter
-	-3.0- call vs eval
-		-3.0.1- call
-		-3.0.2- eval
-	-3.1- images
-	-3.2- callbacks
-	-3.3- mainloop
+-3.0- call vs eval
+-3.0.1- call
+-3.0.2- eval
+-3.1- images
+-3.2- callbacks
+-3.3- mainloop
 
-
-# -1- general
-# 	-1.0- Terms
-# 	-1.1- Widgets
-# 		-1.1.1- Callbacks
-# 		-1.1.2- Validation
-# 		-1.1.3- focus
-# 		-1.1.4- scrolling
-# 		-1.1.5- winfo
-# 	-1.2- Grid
-# 	-1.3- Variables
-# 	-1.4- Colors
-# 	-1.5- fonts
-# 	-1.6- helpers
-# 		-1.6.1- filedialog
-# 		-1.6.2- messagebox
-# 		-1.6.3- colorchooser
-# 		-1.6.4- simpledialog
-# 	-1.7- clipboard
-# 	-1.8- window manager
-# 	-1.9- images
-# 	-1.10- threads
-# -2- Bindings
-# 	-2.1- Event Sequences
-# 		-2.1.1- Modifiers
-# 		-2.1.2- Event type
-# 		-2.1.3- Keypress names
-# 	-2.2- Event Objects
-# 	-2.3- Generation
-# 	-2.4- Other Notes
-# -3- Widgets
-# 	-3.1- Button
-# 	-3.2- Canvas
-# 	-3.3- Checkbutton
-# 	-3.4- Entry
-# 	-3.5- Frame
-# 	-3.6- Label
-# 	-3.7- Listbox
-# 	-3.8- Menu
-# 	-3.9- Menubutton
-# 	-3.10- Radiobutton
-# 	-3.11- Scale
-# 	-3.12- Scrollbar
-# 	-3.13- Spinbox
-# 	-3.14- Text
 
 ===========
 -0- general
 ===========
 In general, the tcl version that ships with python seems to be 8.6
 
-Tcl is the interpreter (handles parsing and running commands).
+Tcl is the interpreter/language (handles parsing and running commands).
 Tk is the gui (handles displaying gui, events, etc).
 Tkinter is a wrapper over Tcl/Tk.
-The tcl interpreter can be accessed from the Tk.tk.call() method.
+The tcl interpreter can be accessed from the Tk.tk.call|eval() methods.
 
 miscellaneous observations
 --------------------------
@@ -286,7 +230,6 @@ For quick testing use tclsh to open a tcl shell.
 It can also take a script as argument similar to bash.
 
 The Tcl version is held in variable 'tcl_version'
-
 
 ============
 -1.1- syntax
@@ -366,36 +309,36 @@ A workaround could be using expr with {{}} to create a raw literal string.
 	double quotes
 	-------------
 	Expansions are allowed inside inside double quotes:
-		variable expansion
-		command substitution
-		backslash escapes:
-			escape the next character. Generally, this disables substitution
-				or evaluates to a special char
-			\a  bell
-			\b  backspace
-			\f  form feed
-			\n  new line
-			\r  carriage return
-			\t  tab
-			\v  vertical tab
-			\\  backslash
-			\\n line continuation (ending a line with a backslash)
-			\0dd    octal
-			\uHHHH  unicode
-			\xHH    hex
+	variable expansion
+	command substitution
+	backslash escapes:
+		escape the next character. Generally, this disables substitution
+			or evaluates to a special char
+		\a  bell
+		\b  backspace
+		\f  form feed
+		\n  new line
+		\r  carriage return
+		\t  tab
+		\v  vertical tab
+		\\  backslash
+		\\n line continuation (ending a line with a backslash)
+		\0dd    octal
+		\uHHHH  unicode
+		\xHH    hex
 
 	------------------
 	curly brace quotes
 	------------------
 	{} are literal and have nesting mechanics.
-		All curly braces must be closed:
-			{{} -> missing close-brace
-			{}} -> extra characters after close-brace
+	All curly braces must be closed:
+		{{} -> missing close-brace
+		{}} -> extra characters after close-brace
 
-		curly braces can be \-escaped BUT the backslash will also be in the string
-			string length {\{} -> 2
-			string length {\}} -> 2
-			string length {\{\}} -> 4
+	curly braces can be \-escaped BUT the backslash will also be in the string
+		string length {\{} -> 2
+		string length {\}} -> 2
+		string length {\{\}} -> 4
 
 
 ===========
@@ -405,7 +348,7 @@ Create procedures with the `proc` command
 These are basically functions.
 
 see also:
-	-1.10.69- proc
+	-1.x.69- proc
 
 ===============
 -1.3- variables
@@ -434,32 +377,30 @@ explanation:
 	given as the value for the "a" argument. "b" still used its default value of 3.
 
 See also
-	-1.10.82- set
-	-1.10.104- variable
-	-1.10.100- unset
+	-1.x.82- set
+	-1.x.104- variable
+	-1.x.100- unset
 
 =========================
 -1.3.0- scopes/namespaces
 =========================
 Namespaces are specified with :: similar to in c++.
-
-Use the `namespace eval` command to create a new namespace.
-This is required before the namespace can be used, even if the body is
-empty.
-
-Example:
-	Error: can't set "myns::value": parent namespace doesn't exist
-		set myns::value 32
-
-	okay:
-		namespace eval myns {}
-		set myns::value 32
-
----------
-Namespace
----------
 Namespaces follow syntax ::ns1::ns2::ns3
 	Namespaces are relative to the current namespace (unless absolute ie, starting with ::)
+
+
+Use the `namespace eval` command to create a new namespace.  This is
+required before the namespace can be used, even if the body is empty.
+	Example:
+		Error:
+			set myns::value 32
+
+			errormessage: can't set "myns::value": parent namespace doesn't exist
+		okay:
+			namespace eval myns {}
+			set myns::value 32
+
+NOTE1: tk.Tk.createcommand(...) can take a namespace-qualified  name.
 
 Within a namespace, lookups are resolved:
 	Variables: current namespace, then global
@@ -468,38 +409,39 @@ Within a namespace, lookups are resolved:
 		then global.
 	namespace: current namespace only
 
-See -1.10.62- namespace
 
-	NOTE1: tk.Tk.createcommand(...) can take a namespace-qualified  name.
-	NOTE2: namespace must exists for set to create variables in it.
+more on namespaces
+	-1.x.62- namespace
+Refer to variables in other scopes:
+	-1.x.37- global
+	-1.x.103- upvar
+execute in a different stack frame:
+	-1.x.102- uplevel
 
+===================
+-1.3.0.1- ensembles
+===================
+Ensembles treat a namespace as a command and exported procs in that namespace
+as subcommands.
+see -1.x.62- namespace
+namespace ensemble [create|configure|exists]
+namespace export command_to_export...
 
-------
-global
-------
-global vname ...
-	make a variable refer to global variable
-see -1.10.37- global
+```
+namespace eval ensemble {
+	namespace export proc1
+	namespace ensemble create
+}
 
------
-upvar
------
-upvar [level=1] othervar myvar [othervar myvar]...
-	This is like creating a reference variable in c++ or
-	`local -n myvar=othervar` in bash.  If level is 0, then it would
-	just be aliases over variables in the current scope.  If othervar
-	is a fully-qualified name, then level does not matter.  `myvar`
-	must not already exist.
--------
-uplevel
--------
-uplevel ?level? arg ?arg...?
-	Execute a command in a different stack frame.
-	The args are concatenated into a command, prefer to use {}
-
-	level:
-		int     N levels above current
-		#int    Nth level (absolute) (#0 = global)
+namespace eval ensemble {
+	proc proc2 {} {
+		puts "not a subcommand because not exported"
+	}
+	proc proc1 {} {
+		puts "This is a subcommand because it WAS exported."
+	}
+}
+```
 
 =============
 -1.3.1- lists
@@ -525,173 +467,92 @@ exceptions that take the variable name:
 	lset
 
 See:
-	-1.10.13- concat
-	-1.10.45- lappend
-	-1.10.46- lassign
-	-1.10.47- lindex
-	-1.10.48- linsert
-	-1.10.49- list
-	-1.10.50- llength
-	-1.10.51- lmap
-	-1.10.53- lrange
-	-1.10.54- lrepeat
-	-1.10.55- lreplace
-	-1.10.56- lreverse
-	-1.10.57- lsearch
-	-1.10.58- lset
-	-1.10.59- lsort
-	-1.10.85- split
+	-1.x.13- concat
+	-1.x.45- lappend
+	-1.x.46- lassign
+	-1.x.47- lindex
+	-1.x.48- linsert
+	-1.x.49- list
+	-1.x.50- llength
+	-1.x.51- lmap
+	-1.x.53- lrange
+	-1.x.54- lrepeat
+	-1.x.55- lreplace
+	-1.x.56- lreverse
+	-1.x.57- lsearch
+	-1.x.58- lset
+	-1.x.59- lsort
+	-1.x.85- split
 
+================
+-1.3.2- mappings
+================
+tcl have 2 types of mappings:
+array: proper hash table.  These usually take the variable name
+dict: alternating key-value pairs in a list.  These usually take dereferenced var.
 
-==============
--1.3.2- arrays
-==============
-The array command manipulates array variables.  In Tcl, arrays are akin to python dicts.
-Array sub commands:
-tcl                                           python
-array set arrname { k1 v1... }   {k1:v1, k2:v2, k3:v3...}
-array get arrname                itertools.chain(*d.items())
-array get arrname pattern        k, d[k]  (except its all keys that matches pattern)
-array names arrname              d.keys()
-array size arrname               len(d)
-
-===============
--1.3.3- strings
-===============
-string command works with strings:
-
-Strings can be either double-quoted ("") or in curly braces {}.
-curly braces are literal strings
-
-String commands are all sub-commands of the string command
-_________________
-string length str
-__________________
-string index str i
-	Get the character at index i.
-	The index can be: int, end, or end-int
-	examples:
-		string index "mystr" end -> r
-		string index "mystr" end-1 -> t
-___________________________
-string range str first last
-	Slice a string.
-	both indices are inclusive
-	Indexing is the same as `string index ...`
-____________________
-string compare s1 s2
-	Returns -1, 0, 1
-__________________
-string first s1 s2
-	Index of first occurrence of s1 in s2
-__________________
-string last s1 s2
-	Index of last occurrence of s1 in s2
-____________________
-string wordend str i
-	index of first character not in the word at index i.
-	if no word at i, then return i+1
-______________________
-string wordstart str i
-	index of first character not in the word at index i.
-	if no word at i, then return i
-___________________________________________________________
-string match [-nocase] pattern string
-	"globbing"
-	*: any sequence
-	?: any single char
-	[chars]: same as bash [abca-z,etc] group, ranges allowed etc.
-	\: escape
-______________________
-format pattern args...
-	This is sprintf for tcl.
-		%[-+ 0#]w.pc
-		c is the code, w = width, p = precision
-		-: left justify
-		+: right justify (according to tutorial) or print with a + (according to docs)
-		<space>: use a space for positive instead of +
-		0: 0-pad
-		#: Prefix ints with the type (0: octal, 0X: hex, 0b: binary)
-		   Always add decimal for floats
-		   for g, G also, do not eliminate trailing 0s
-		c: the type
-			s: string
-			d: decimal int
-			x: hex int
-			o: octal int
-			f: float
-__________________________________________________
-regexp ?switches? exp str ?matchvar? ?submatch...?
-	matchvar: store matched string into this variable
-	submatch are variable names for groups
-____________________________________________
-regsub ?switches? exp string replacement outvar
-	replace matches of exp in string with replacement
-	store result in outvar
-
-	^$.*+[^](), no need for escapes for regexp meaning.
-__________________
-string tolower str
-__________________
-string toupper str
-___________________________
-string trim str ?trimChars?
-_______________________________
-string trimleft str ?trimChars?
-_______________________________
-string trimright str ?trimChars?
-
-==========================
--1.3.4- Associative Arrays
-==========================
-Associative arrays are hash-tables/python dicts
+Associative arrays key-value mappings.
 Arrays can be created simply by setting a value
 Indexed arrays use () instead of [].
 
 set arr(key) value
-$arr(key)
-__________________
-array exists vname
-_______________________
-array names vname ?pat?
-	list keys matching pat
-________________
-array size vname
-_______________
-array get vname
-	Return an alternating list of key value pairs
-_________________________
-array set vname altkvlist
-	Create an array from a list of alternating key value pairs
-_______________________
-array unset vname ?pat?
-	Unset the matched keys or entire array if no pat.
+puts "${arr(key)}"
 
-=============
--1.3.5- dicts
-=============
-Dicts are just lists where even items are keys and odd are values
-always must be even-length.  These should generally be passed by value
-________________________________
-dict set vname k1 k2 k3... value
-	set vname[k1][k2][k3] = value
-_____________________
-dict for {k v} dictval {body}
-	This is the same as foreach {k v} $dict {body}
-__________________________
-dict with dictNAME k1 k2... {body}
-	Enters a scope where the given dict is the "environment".
-	The keys are seen as variables
-______________________
-dict create k v k v...
-	create a dict, similar to the `list` command
-	Must assign via substitution
-	set a [dict create k v k v...]
-_______________________
-dict get dictVAL key...
+-1.x.4- array
+	array set arrname {k1 v1 k2 v2...}
+	array get arrname [keypat]
+	array names arrname [keypat]
+	array exists arrname
+	array size arrname
+	array unset arrname [keypat]
+
+-1.x.16- dict
+	dict set vname nestedkeys... value
+	dict for {k v} dictval {body}
+	dict with vname nestedkeys... {body}
+	dict create k v k v...
+
+
+===============
+-1.3.3- strings
+===============
+Strings can be either double-quoted ("") or in curly braces {}.
+curly braces are literal strings
+
+-----------------
+string operations
+-----------------
+String commands are all sub-commands of the string command
+Like lists, string commands generally work with dereferenced strings.
+-1.x.86- string
+subcommands:
+	length
+	index str i
+	range str first last
+	compare s1 s2
+	first s1 s2
+	last s1 s2
+	wordend str i
+	wordstart str i
+	match [-nocase] pattern string
+	tolower str
+	toupper str
+	trim str ?trimChars?
+	trimleft str ?trimChars?
+	trimright str ?trimChars?
+
+-----------------
+string formatting
+-----------------
+	-1.x.34- format
+-----
+regex
+-----
+	-1.x.73- regexp
+	-1.x.75- regsub
 
 =========================
--1.3.6- default variables
+-1.3.4- builtin variables
 =========================
 auto_path
 	list of paths to search for packages
@@ -763,56 +624,17 @@ tcl_interactive
 Loops are just commands so all arguments must be on the same line.
 (although between {}, new lines are allowed)
 
-foreach ({arglist} {sourcelist})* {body}
-	Each arglist-sourcelist pair will be processed repeatedly until
-	the longest len(sourcelist) / len(arglist) is reached.
-
-	example:
-		foreach a "a b c d e f g" "b c" "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14" {
-			puts "a=$a b=$b c=$c"
-		}
-		a=a b=0 c=1
-		a=b b=2 c=3
-		a=c b=4 c=5
-		a=d b=6 c=7
-		a=e b=8 c=9
-		a=f b=10 c=11
-		a=g b=12 c=13
-		a= b=14 c=
-
-for {init} {cond} {incr} {body}
-	init: a command to initialize variables
-	(variable is in the same scope as the for, exists after the for)
-	NOTE: useful command: incr, add value(default 1) to variable
-
-while {cond} {body}
+-1.x.32- for {init} {cond} {incr} {body}
+-1.x.33- foreach [{arglist} {sourcelist}...] {body}
+-1.x.106- while {cond} {body}
 
 ===============
 -1.5- branching
 ===============
-if {} {
-} elseif {} {
-} else {
-}
-NOTE: the opening { MUST be grouped with the previous command/arg.
-INVALID:
-	if {condition}
-	{
-		body
-	}
-
 0, no, false are falsey (case insensitive), anything else is truthy
 
-switch str pat1 body1 pat2 body2 ...
-no falthrough
-
-
-
-This is because Tcl would interpret the `if {}` as a single command
-with only 1 argument.  It wouldn't know that if actually expects
-2 arguments and that argument is on the next line.  Therefore, the
-opening brace of the body MUST BE ON THE SAME LINE as the closing
-brace of the condition.
+-1.x.40- if
+-1.x.88- switch
 
 ==============
 -1.6- packages
@@ -825,6 +647,7 @@ source fname
 	fname will be ~expanded
 _______
 package
+	-1.x.66- package
 	A package is a directory containing:
 		* pkgIndex.tcl (Should ONLY tell how to load)
 			should contain `package ifneeded`
@@ -844,107 +667,174 @@ package
 			"Note: tcl_pkgPath is not intended to be modified by the application"
 	subcommands:
 		require [-exact] name [version]
-			import a package with optional version.
-			Look for same major version number or exact if `-exact`
 		provide name [version]
-			declare a package.  If already loaded, then return the version
-			otherwise empty string.
 		ifneeded pkg version script
-			register a script to load the package if it is ever required.
-			This should go in the pkgIndex.tcl
 ___________
 pkg_mkIndex [-direct] [-lazy] [-load pkgPat] [-verbose] dir [pat1 pat2 ....]
 	Helper to create a package index file.
 	Load files matching pat and search for `package provide` commands
 
-_____________________________
-namespace ensemble subcommand
-	___________________
-	create [opt val...]
-		Create an ensemble. The main namespace becomes the command.
-	______________________________
-	configure command [opt val...]
-		Change or query options
-	______________
-	exists command
-		return bool
-
-	options:
-		shared:
-			-command name
-				Change the ensemble name
-			-map
-				a dict for subcommand to a list of prefix words to full name
-			-parameters
-				list of named arguments between ensemble and subcommand
-			-subcommands
-				list of subcommands
-			-unknown
-				fallback command
-		create:
-			-command
-				Change the name of the created ensemble, defaults to full namespace where it is called
-		configure:
-			-namespace
-				gets value of -command from create
 ====================
 -1.7- error handling
 ====================
-===========
--1.7.1- try
-===========
-try {body} {handler}? ?finally {script}?
+Errors are handled via commands:
+	-1.x.5- bgerror
+		an error handler per interpreter (discouraged in libraries, handlers may clash.)
+	-1.x.8- catch
+		catch {script} retvarresult retvaropts
+	-1.x.97- try
+		try {script} {handlers}... [finally {...}]
 
-handlers
---------
-on code varlist script
-	code:
-		[int|ok|error|return|break|continue]
-		(ok-continue are 0-4)
-	varlist
 
-trap pattern varlist script
-	If error and prefix of -errorcode matches pattern.
-	error codes are lists {type data...}
-	ARITH code msg
-		codes:
-			DIVZERO
-			DOMAIN
-			IOVERFLOW
-			OVERFLOW
-			UNKNOWN
-	CHILDKILLED pid signame msg
-		child killed by a signal
-	CHILDSTATUS pid code
-		child exited non-zero
-	CHILDSUSP pid signame msg
-		child suspended by a signal
-	NONE
-	POSIX ename msg
-		ename: a posix error such as ENOENT
-	TCL ...
-		some internal tcl error
+========
+-1.8- io
+========
+input is done via files ids. Standard file ids:
+	stdout
+	stdin
+	stderr
+Otherwise, obtain a file id via `open`
 
-varlist:
-	[message_varname [options_varname]]
-	store the corresponding values into the provided variables if present and valid variable names.
+-1.x.65- open
+-1.x.12- close
 
-examples:
-	try {
-		...
-	} trap {POSIX EISDIR} {} {
-		...
-	} trap {POSIX ENOENT} {} {
-		...
-	} on error {} {
-		...
-	} finally {
-		...
-	}
+-1.x.35- gets
+-1.x.70- puts
+-1.x.72- read
+-1.x.80- seek
+-1.x.90- tell
+-1.x.31- flush
+-1.x.19- eof
 
+-1.x.84- source
+
+================
+-1.8.1- channels
+================
+chan is a ?newer? io alternative to the basic gets, puts, read, etc
+It also provides callbacks on readable/writeable acting similar to
+asyncio/select.
+
+NOTE
+	these callbacks are only called inside the event
+	loop (vwait or update etc)
+
+-1.x.83- socket
+-1.x.29- fileevent
+-1.x.10- chan
+
+===================
+-1.8.2- filesystems
+===================
+filesystem related commands:
+-1.x.9- cd
+-1.x.71- pwd
+-1.x.28- file
+-1.x.36- glob
+
+==================
+-1.9- subprocesses
+==================
+
+subprocess io
+-1.x.65- open
+	return a file-like object for ipc.
+-1.x.22- exec
+	return output as str
+
+==============
+-1.10- objects
+==============
+Object oriented commands are in the ::oo namespace.
+
+TODO
+
+::oo::class
+::oo::copy
+::oo::define
+::oo::objdefine
+::oo::object
+::oo::Slot
+
+
+================
+-1.x- reference
+================
+Some other noteworthy commands:
+	-1.x.6- binary
+	-1.x.7- break
+	-1.x.8- catch
+	-1.x.9- cd
+	-1.x.21- eval [args...]
+	-1.x.24- expr expression...
+	-1.x.41- incr
+	-1.x.42- info
+	-1.x.43- interp ...
+		manage separate interpreters
+	-1.x.70- puts
+	-1.x.77- return
+
+=============
+-1.x.1- after
+=============
+after tm
+	sleep for tm msecs, <0 treated as 0
+after tm script
+	do script after tm msecs
+	0 = immediately next
+	return an id
+after cancel id
+	cancel a scheduled after script.
+	If already run, does nothing.
+after idle script
+	run next time event loop is enterred.
+after info
+	All existing ids
+after info id
+	id must refer to an existing scheduled after.
+	"Must not have triggered yet or been cancelled."
+	Return a list of {script [idle|timer]}
 
 ===============
--1.7.2- bgerror
+-1.x.2- append
+===============
+append vname v1 v2 v3 ...
+	concatenate vi and append to variable named vname
+	NOTE: "more efficient than" `set vname "${vname}newdata"
+=============
+-1.x.3- apply
+=============
+apply func arg...
+	apply an anonymous function
+	func: {args body} or {args body namespace}
+	This is similar to [](args){body}(callargs...) in C
+	`namespace` is always taken as relative to global.
+=============
+-1.x.4- array
+=============
+Arrays are basically key-value maps.
+Most operate using array VARIABLE NAME.
+
+______________________________
+array set arrname { k1 v1... }
+	Create an array alternating key and value.
+___________________________
+array get arrname [pattern]
+	itertools.chain(*[(k, d[k]) for k in d if k =~ pattern])
+___________________
+array names arrname [pat]
+	[k for k in d if k =~ pat]
+__________________
+array exists vname
+________________
+array size vname
+	len(dict)
+_______________________
+array unset vname [pat]
+	Unset the matched keys or entire array if no pat.
+
+===============
+-1.x.5- bgerror
 ===============
 bgerror is the default "background exception handler".  It is used
 when an error happens in background such as when `update` is called.
@@ -958,626 +848,9 @@ be added and then the result is execed in global namespace.
 NOTE: python function errors are not caught via bgerror.
 tk's bind() will wrap a function with a try/except.  However, createcommand()
 will not.  An exception inside this will cause the error to propagate.
-
-
-====================
--1.9- Other commands
-====================
-============
--1.9.0- eval
-============
-eval [args...]
-	Concatenate args to a line and pass it to the interpreter
-	Use [list args...] to quote args as desired.
-============
--1.9.1- expr
-============
-Evaluate an expression.  This could be a mathematical expression.
-It could be a str.  Note, although expr allows multiple args
-(concatenated, then evaluated), using a single argument is faster
-(skips concatenation step) so using {} is recommended.
-
-	-+~!      (unary) negative, positive, bit-wise not, logical not
-	**        exponent
-	*/%       multiply/divide/remainder(pos)
-	+-        add/subtract
-	<<>>      left/right (signed)bitshift
-	<> <= >=  comparison, strings or nums ok
-	== !=     equality, all types ok
-	eq ne     str comparison
-	in ni     contained, negated contains (ni = not in)
-	&^|       bitwise operators
-	&&||      logical [and|or], numeric only
-	x?y:z     ternary, x must be bool or numeric
-	$$vname   variable indirection
-
-math functions (::tcl::mathfunc::*)
-	abs   acos    asin    atan
-	atan2 bool    ceil    cos
-	cosh  double  entier  exp
-	floor fmod    hypot   int
-	isqrt log     log10   max
-	min   pow     rand    round
-	sin   sinh    sqrt    srand
-	tan   tanh    wide
-
-
-examples:
-	set a 32
-	puts $a       # prints '$a'
-	expr $a       # prints 32
-	expr $a + 5   # prints 37
-	expr "$a + 5" # prints the string "32 + 5"
-============
--1.9.2- puts
-============
-puts [-nonewline] [channelid] msg
-	msg must be a single string.
-	channelid must be from `open` or `socket` or one of [stdout | stderr].
-
 ==============
--1.9.3- interp
+-1.x.6- binary
 ==============
-The interp command works with tcl interpreter(s).  Each interpreter
-has a name, usually referred to as a "path".  This is just a list
-of interp names from root.  When referring to other interpreters,
-the "path" is RELATIVE.  This means that there is no way for
-an interp to directly refer to parents or siblings.
-The parent interp must do any setup such as aliasing to allow such
-interpreters to refer to each other.
-
-An empty list refers to the current interpreter.
-
------------------
-safe interpreters
------------------
-Safe interpreters are interpreters running in safe mode.  They cannot
-do fileio or run subprocs.
-?? but then docs say ?? "The dangerous functionality is not removed from the safe interpreter; instead, it is hidden..."
-The goal of safe interpreters seems to be to run untrusted code such as from a user...
-
--------
-aliases
--------
-Aliases are expanded only in the child interpreter and NEVER
-in the parent interpreter.
-
---------------
-child commands
---------------
-When creating an interpreter, a subcommand for the interpreter is created as well.
-With some minor differences, this is basically just an alias for the interp
-command, except with [path] auto-filled with the corresponding interp.
-child subcommands:
-	aliases
-	alias aliasID
-	alias aliasID {}
-	alias aliasID alias parcmd [args...]
-		child calls parent cmd
-	bgerror [cmd [args...]]
-	eval cmd [args...]
-	expose hiddenName [exposedName]
-	hide exposedname [hiddenname]
-	hidden
-	invokehidden [-option...] hiddenName [args...]
-	issafe
-	limit tp [-option value...]
-	marktrusted
-	recursionlimit [limit]
-
-
-
-==============================
--1.9.3.1- subinterp management
-==============================
-____________________________________________
-interp cancel [-unwind] [--] [path] [result]
-	Cancel the script being evaluated in the corresponding interp.
-	with -unwind, disregard any catches etc.
-	If result is given, use it as the error message string.
-_________________________________
-interp create [-safe] [--] [path]
-	Create a child interpreter.  The parent must exist.  A "child command"
-	is created in its immediate parent and is the same as the
-	interpreter's direct name (last item in [path])
-	example:
-	interp create {a b c d}->
-		creates interpreter named "d" under {a b c}
-		Interpreter {a b c} gets the "d" command which invokes the "d" interpreter
-	path defaults to "interpx" where x is some number
-	Error if path already exists.
-____________________
-interp delete [path...]
-	delete interpreters recursively.  Error if not exist.
-_____________________________
-interp eval path arg [arg...]
-	concat args and run under the given interp
-	same as `interpcmd eval arg [arg...]`
-__________________
-interp exists path
-	check if the interpreter exists.
-____________________
-interp issafe [path]
-	return whether interp is safe.
-______________________________________________
-interp limit path limitType [-option value...]
-	Check/Set limits on interpreter.  When reached, an error is raised.
-	limitType:
-		command (number of commands allowed)
-		time (absolute time)
-	options:
-		-command script
-			callback for reaching limit.  Might modify/increase limits
-		-granularity g
-			how frequently the limits are checked to limit limit-check overhead
-			(but what are the units??)
-		-milliseconds
-			specifies number of msecs, requires -seconds
-		-seconds
-			The last unix timestamp that interp is allowed to run.
-			Empty for no limit.
-		-value
-			number of commands that the interp can execute or empty for no limit
-_______________________
-interp marktrusted path
-	Mark the interp as trusted.  Only works if called
-	by a trusted interp.
-_____________________________________
-interp recursionlimit path [newlimit]
-	Set/check recursion limit
-____________________
-interp slaves [path]
-	list all child interpreters for [path]
-______________________
-interp children [path]
-	synonym for slaves
-
-=================
--1.9.3.2- aliases
-=================
-____________________________
-interp alias srcPath aliasID
-	Return the targetcmd of the specified alias.
-________________________________
-interp alias srcpath aliasID {}
-	Delete the alias
-_________________________________________________________
-interp alias srcpath srccmd targetpath targetcmd [arg...]
-	Create an alias in src that calls a command in target
-	Any arguments to srccmd will be appended to `targetcmd [arg...]`
-	Return an aliasID
-_____________________
-interp aliases [path]
-	Return a list of aliasIDs
-__________________________
-interp target path aliasID
-	Return {path cmd} of the alias.
-
-================
--1.9.3.3- hiding
-================
-Used to hide commands.
-Hidden commands still have a name to refer to the
-corresponding command, it just can't be called.
-In general, this should probably be the hidden and
-exposed name should probably be the same.  Commands
-fail if the target name already exists.
-
-NOTE: hiding only works on commands in the global namespace.
-
-______________________________________________
-interp expose path hiddenName [exposedCmdName]
-	Add an "exposed name" for hidden command.
-_______________________________________________
-interp hide path exposedCmdName [hiddenCmdName]
-	Hide an "exposed command" under hiddenCmdName
-__________________
-interp hidden path
-	return a list of hidden names
-_____________________________________________________________
-interp invokehidden path [-option ...] hiddenCmdName [arg...]
-	Invoke a hidden command with given args in current namespace
-	options:
-		-namespace
-			the namespace to run in
-		-global
-			Run in the global namespace (takes precedence over -namespace)
-		--
-
-=================
--1.9.3.4- sharing
-=================
-_______________________________________
-interp share srcpath channelid destpath
-	Share a channel in interp src with interp dest
-__________________________________________
-interp transfer srcpath channelid destpath
-	Same as share, except close the channel in src interp
-
-===============
--1.9.3.9- other
-===============
-__________________________________
-interp bgerror path [cmd [args...]]
-	Set the bgerror handler to `cmd [args...]` if given
-	Otherwise return the current handler.
-_________________________________
-interp debug path [-frame] [bool]
-	Return current setting if bool not given, otherwise,
-	set whether frame-level stack info is captured.
-	(affects info frame)
-
-
-============
--1.9.4- incr
-============
-	Incr is useful for incrementing values in for loops.
-
-==========
--1.9.5- io
-==========
-stdout stdin stderr or return from `open`
-_____________________________
-open filename ?access? ?mode?
-	access: rwa+
-	mode: chmod perms default 0664
-
-	returns a fileid
-____________
-close fileid
-	cloes the file
-_________________
-gets fileid [linevname]
-	return a stripped line.
-	If linevname, store line in the vname and return bytelength
-	instead.
-_________________________________
-puts [-nonewline] [fileid] string
-_____________________
-read [-nonewline] fid
-	read all remaining data
-_______________
-read fid nbytes
-________________________
-seek fid offset [origin]
-	origin: start|current|end
-___________
-tell fid
-_________
-flush fid
-_______
-eof fid
-____________
-source fname
-	source a file
-
-==================
--1.9.5.1- channels
-==================
-Channels have callbacks for onreadable and onwritable.
-If waiting is required, then set a variable in the handler
-script and `vwait` on that variable.
-
-_____________________________________
-socket -server command [options] port
-	Create a socket server.
-	command: callback on incoming connection with arguments:
-		channel address port
-__________________________
-socket [options] host port
-	Create a socket client.
-__________________________________
-fileevent channelid eventname script
-	channelid: the id from `open` or `socket`
-	eventname: readable|writeable
-		NOTE: "EOF must be explicitly checked."
-
-____
-chan
-	chan has subcommands, similar to the `file` command:
-
-		blocked chanid
-			check if the channel is blocked (only useful if non-blocking)
-		close chanid [read|write]
-			close the channel. ouput buffers are flushed. Input buffers
-			are dropped.  Non-blocking channel outputs will still be
-			flushed, just in the background.
-		configure chanid [option [val]] ...
-			query or set options
-			options:
-				-blocking bool
-				-buffering [full|line|none]
-				-buffersize numBytes(max 1,000,000)
-				-encoding [name|binary]
-					from the list of encoding names.
-					NOTE: if binary, should probably set -translation too
-				-eofchar [inout]
-					inout: a single char (apply to read and write)
-						or a tcl list of 2 chars for read and write.
-				-translation [inout]
-					inout: setting for both, or a tcl list for read and write
-						separately.
-						values: [auto|binary|cr|crlf|lf]
-		copy inp out [-size nbytesOrChars] [-command cb]
-			Copy data from inp to out
-			Stop when eof or size, whichever is first
-			-size: bytes if inp and out have same encoding, else chars
-			-command puts the copy in the background. call cb when done.
-				cb is called with {nbytes errmessage}
-				must use vwait or tk to enter loop for background tasks to happen
-		create mode cmdPrefix
-			create a "reflected" new channel with cmdPrefix as handler.
-			cmdprefix must provide interface in refchan
-			mode: list of read|write or both
-		eof channelid
-			test if the channel is eof
-		event channelid [readable|writable] [script]
-			set or get callback script for the event
-		flush channelid
-			flush the buffered output for channel
-		gets channelid [varname]
-			read next line and return if varname is omitted
-			else number of chars (-1 if eof)
-		names ?pattern?
-			list of channel names matching pattern if specified
-		pending [input|output] channelid
-			number of buffered input/output bytes
-			-1 if not opened in the given mode.
-		pipe
-		pop
-		postevent
-		push
-		puts
-		read
-		seek
-		tell
-		truncate
-
-===================
--1.9.6- filesystems
-===================
-__________
-cd [dname]
-	same as bash, ~->$HOME, etc
-___
-pwd
-____
-file
-	_________________
-	path manipulation
-		dirname
-		extension
-		join
-		nativename
-		rootname (rm extension)
-		split
-		tail  (basename)
-	_________
-	file info
-		atime
-		executable
-		exists
-		isdirectory
-		isfile
-		lstat
-		mtime
-		owned
-		readable
-		readlink
-		size
-		stat
-		type
-		writable
-	__________
-	filesystem
-		copy
-		delete
-		mkdir
-		rename
-______________________________________
-glob [switches] pattern [pattern2 ...]
-	switches
-		-nocomplain (empty return if no match)
-		-types
-			d: dir
-			f: file
-			r: readable
-			w: writable
-		--  same as in most bash commands, end of flags
-	{a,b,...}     match one of the strings
-	.             wildcard or . if at beginning
-	~[loginid]    loginid's home dir, defaulting to current user
-
-====================
--1.9.8- subprocesses
-====================
-_________________________________
-open |{cmd arg1 arg2...} [access]
-	Open a BUFFERED pipe to a subprocess
-______________________________
-exec [switches] arg1 [arg2...]
-	Run subprocesses similar to a shell command line.
-	Words are split as per tcl rules.
-
-	switches:
-		-keepnewline    otherwise, newline is stripped
-		--              end switches
-	args:
-		program name
-		|
-			pipe program to next
-		< fname
-			redirect input from filename
-		<@ fid
-			fid from `open ... 'r'`
-		<< value
-			like a herestring
-		> fname
-			redirect output to file
-		>> fname
-			append output to file
-		2> fname
-			redirect stderr to file
-		2>>
-			redirect stderr append to file
-		>@ fid
-			redirect stdout to fid from `open ... "w"`
-		& (only at end)
-			run the program in the background
-
-	Notes:
-		If any command fails, `exec` returns error.
-		Any stderr output from subprocesses is considered an error.
-		Normally, globbing is handled by the shell. To glob, use [glob ...]
-============
--1.9.7- info
-============
-Info is similar to dir in python. Subcommands:
-	args procname
-		List arguments of the proc
-	body procname
-		display body of a proc
-	class
-		Interact with a class, this has subcommands:
-			TODO
-	cmdcount
-		number of invocations in this interpreter
-	commands pat
-		list of names matching pat
-	complete cmd
-		Check whether cmd appears to be a complete command
-		(useful for getting a command from user)
-	coroutine
-		Get the name of the current coroutine (empty if None)
-	default proc arg varname
-		Check for default value of arg for proc.
-		Return true if has a default value and store in varname
-		else false
-	errorstack
-	exists varname
-		check if variable exists
-	frame [level]
-		if level, then a dict:
-			type: source|proc|eval|precompiled
-			line:
-				lineno, relative to start of file if type==source
-				otherwise start of the proc/eval string
-				absent if precompiled
-			file:
-				only for source: normalized path of the sourced file
-			cmd
-				the command being run
-			proc
-				procname if frame inside a proc
-			lambda
-				the lambd def, if called inside a lambda
-			level
-				only if `info level` includes this frame
-		else the current frame level
-	functions [pat]
-		List of ::tcl::mathfunc::* matching pat if given
-	globals [pat]
-		list of global vars matching pat if given
-	hostname
-		the hostname
-	level [num]
-		get current level num or the proc/args for the given level
-	library
-		path of the standard tcl script dir
-	loaded
-		return list [(fname, pkname)] of loaded packages
-	locals [pat]
-		list of locals matching [pat]
-	nameofexecutable
-		name of thing that invoked tcl
-	object subcmd obj [arg...]
-		TODO
-	patchlevel
-		$tcl_patchLevel
-	procs [pat]
-		list procs matching pat if given
-	script [fname]
-		current fname of script being called
-		or if fname is given, modify the return value "for the duration of the active invocation"
-	sharedlibextension
-		extension of shared lib (.so or .dll)
-	tclversion
-		$tcl_version
-	vars
-		list of variables (combo of globals and locals)
-
-==========
--1.9.8- wm
-==========
-TODO: move to tk commands
-The window manager manages windows...
-On Windows 10?, window manager pushes windows a few pixels to the right.
-tk.Tk().geometry('+0+0') does not place the window at topleft.
-in tkinter, wm commands don't have the wm prefix:
-	ie: to do wm attributes, just do tk.Tk().attributes(...)
-
-attributes: set/get various attributes:
-	use no args to find valid attributes (flattened Nx2 array)
-	Options vary by OS
-	unix (tested on wsl ubuntu):
-		-alpha 0-1  (tested on XWayland on arch)
-		-topmost (bool)
-		-zoomed (?bool?)
-		-fullscreen (?bool?)
-		-type (??)
-	options on windows
-		-fullscreen (bool)
-		-topmost (bool)
-		-toolwindow (bool) "toolwindow style window", like a popup can alt tab to it
-		                   but it will not show up in bottom bar.
-		-disabled (bool)
-		-alpha (0-1)
-		-transparentcolor (index)
-	NOTE:
-		fullscreen, topmost:
-			These can be set whether the window is withdrawn or not.
-			However, while withdrawn, they will always be 0. After deiconify,
-			they will become the "actual" value
-		alpha
-			Arch + Xwayland:
-				Setting alpha immediately seems to do nothing. Instead, at least
-				call an update() before setting alpha.
-			windows:
-				Can set it immediately, no problem
-
-deiconify()
-geometry: similar to winfo_geometry, but allows setting geometry
-	<width>x<height>+x+y, can ommit width/height or x/y
-iconbitmap: specify a bitmap for window icon
-iconify()
-maxsize(width, height)
-minsize(width, height)
-resizable(dowidth, doheight): allow width/height to be resizeable
-state(state): normal, iconic, withdrawn, icon, or zoomed(win/macos)
-title(title): set window title
-
-overrideredirect: ignore window manager->no top ribbon, doesn't show
-	up in list of windows, etc, attributes are invalid.
-===============
--1.9.11- append
-===============
-append vname v1 v2 v3 ...
-	concatenate vi and append to variable named vname
-	NOTE: "more efficient than" `set vname "${vname}newdata"
-
-==============
--1.9.12- apply
-==============
-apply func arg...
-	apply an anonymous function
-	func: {args body} or {args body namespace}
-	This is similar to [](args){body}(callargs...) in C
-	`namespace` is always taken as relative to global.
-
-
-===============
--1.9.10- binary
-===============
 Handle binary data
 subcommands:
 	decode format [-option value...] data
@@ -1721,19 +994,17 @@ subcommands:
 				move cursor back N bytes
 			@
 				move cursor to absolute location
-
-==============
--1.9.11- break
-==============
+=============
+-1.x.7- break
+=============
 break causes a break exception (3, TCL_BREAK)
 By default, break exceptions are caught by loops which then exit.
 They are also handled by catch, tk event bindings, and ?"outermost scripts of proc bodies"?
-
-==============
--1.9.12- catch
-==============
+=============
+-1.x.8- catch
+=============
 catch script [resultvar] [optsvar]
-similar to except store results instead.
+similar to `try` except store results instead.
 Returns the corresponding `on` handler for try
 	0: ok
 	1: error
@@ -1742,105 +1013,84 @@ Returns the corresponding `on` handler for try
 	4: continue
 
 Store return value in resultvar and return options in optsvar
-
-===============
--1.9.13- return
-===============
-return [-code code] [-opt opts] [result]
-
-result defaults to the empty string
-return will also interrupt a file being sourced
-
-_____
--code
-	ok | 0
-	error | 1
-	return | 2
-	break | 3
-	continue | 4
-
-NOTE:
-	return does not exactly behave as break/continue/error, etc
-	while {1==1} {break} -> breaks the while as normal
-		vs
-	while {1==1} {return -code break} -> errors out: invoked "break" outside of a loop
-	-code return:
-		decrement -level, if 0, then use -code as the procedure's -code.
-		Otherwise, -code is still return
-_______
-options
-	-errorcode errorlist
-	-errorinfo stacktraceinfo
-	-errorstack stacklist
-	-level level
-	-options dict
-
-===========
--1.9.14- cd
-===========
+==========
+-1.x.9- cd
+==========
+cd [dname]
+	same as bash, ~->$HOME, etc
 Change working dir
-applies to al interps
-
-
-================
--1.10- reference
-================
+applies to all interps
 =============
--1.10.1- after
+-1.x.10- chan
 =============
-after tm
-	sleep for tm msecs, <0 treated as 0
-after tm script
-	do script after tm msecs
-	0 = immediately next
-	return an id
-after cancel id
-	cancel a scheduled after script.
-	If already run, does nothing.
-after idle script
-	run next time event loop is enterred.
-after info
-	All existing ids
-after info id
-	id must refer to an existing scheduled after.
-	"Must not have triggered yet or been cancelled."
-	Return a list of {script [idle|timer]}
-
+chan
+	chan has subcommands, similar to the `file` command:
+		blocked chanid
+			check if the channel is blocked (only useful if non-blocking)
+		close chanid [read|write]
+			close the channel. ouput buffers are flushed. Input buffers
+			are dropped.  Non-blocking channel outputs will still be
+			flushed, just in the background.
+		configure chanid [option [val]] ...
+			query or set options
+			options:
+				-blocking bool
+				-buffering [full|line|none]
+				-buffersize numBytes(max 1,000,000)
+				-encoding [name|binary]
+					from the list of encoding names.
+					NOTE: if binary, should probably set -translation too
+				-eofchar [inout]
+					inout: a single char (apply to read and write)
+						or a tcl list of 2 chars for read and write.
+				-translation [inout]
+					inout: setting for both, or a tcl list for read and write
+						separately.
+						values: [auto|binary|cr|crlf|lf]
+		copy inp out [-size nbytesOrChars] [-command cb]
+			Copy data from inp to out
+			Stop when eof or size, whichever is first
+			-size: bytes if inp and out have same encoding, else chars
+			-command puts the copy in the background. call cb when done.
+				cb is called with {nbytes errmessage}
+				must use vwait or tk to enter loop for background tasks to happen
+		create mode cmdPrefix
+			create a "reflected" new channel with cmdPrefix as handler.
+			cmdprefix must provide interface in refchan
+			mode: list of read|write or both
+		eof channelid
+			test if the channel is eof
+		event channelid [readable|writable] [script]
+			set or get callback script for the event
+		flush channelid
+			flush the buffered output for channel
+		gets channelid [varname]
+			read next line and return if varname is omitted
+			else number of chars (-1 if eof)
+		names ?pattern?
+			list of channel names matching pattern if specified
+		pending [input|output] channelid
+			number of buffered input/output bytes
+			-1 if not opened in the given mode.
+		pipe
+		pop
+		postevent
+		push
+		puts
+		read
+		seek
+		tell
+		truncate
+==============
+-1.x.11- clock
+==============
+==============
+-1.x.12- close
+==============
+close fileid
+	cloes the file
 ===============
--1.10.2- append
-===============
-=============
--1.10.3- apply
-=============
-=============
--1.10.4- array
-=============
-===============
--1.10.5- bgerror
-===============
-==============
--1.10.6- binary
-==============
-=============
--1.10.7- break
-=============
-=============
--1.10.8- catch
-=============
-==========
--1.10.9- cd
-==========
-=============
--1.10.10- chan
-=============
-==============
--1.10.11- clock
-==============
-==============
--1.10.12- close
-==============
-===============
--1.10.13- concat
+-1.x.13- concat
 ===============
 concat i1 i2 i3...
 	Concatenate strings joined by a single space.
@@ -1848,111 +1098,559 @@ concat i1 i2 i3...
 	by spaces, concat will combine lists into a single long list.
 
 =================
--1.10.14- continue
+-1.x.14- continue
 =================
 ============
--1.10.15- dde
+-1.x.15- dde
 ============
 =============
--1.10.16- dict
+-1.x.16- dict
 =============
+________________________________
+dict set vname k1 k2 k3... value
+	set vname[k1][k2][k3] = value
+_____________________
+dict for {k v} dictval {body}
+	This is the same as foreach {k v} $dict {body}
+__________________________
+dict with dictNAME k1 k2... {body}
+	Enters a scope where the given dict is the "environment".
+	The keys are seen as variables
+______________________
+dict create k v k v...
+	create a dict, similar to the `list` command
+	Must assign via substitution
+	set a [dict create k v k v...]
+_______________________
+dict get dictVAL key...
+
 =================
--1.10.17- encoding
+-1.x.17- encoding
 =================
 ============
--1.10.18- env
+-1.x.18- env
 ============
 ============
--1.10.19- eof
+-1.x.19- eof
 ============
+eof fid
 ==============
--1.10.20- error
-==============
-=============
--1.10.21- eval
-=============
-=============
--1.10.22- exec
-=============
-=============
--1.10.23- exit
-=============
-=============
--1.10.24- expr
-=============
-=================
--1.10.25- fblocked
-=================
-===================
--1.10.26- fconfigure
-===================
-==============
--1.10.27- fcopy
+-1.x.20- error
 ==============
 =============
--1.10.28- file
+-1.x.21- eval
 =============
+eval [args...]
+	Join args with a space and execute as a command.
+	use [list args...] to quote as desired.
+
+==============
+-1.x.22- exec
+==============
+exec [switches] arg1 [arg2...]
+	Run subprocesses similar to a shell command line.
+	Words are split as per tcl rules.
+
+	switches:
+		-keepnewline    otherwise, newline is stripped
+		--              end switches
+	args:
+		program name
+		|
+			pipe program to next
+		< fname
+			redirect input from filename
+		<@ fid
+			fid from `open ... 'r'`
+		<< value
+			like a herestring
+		> fname
+			redirect output to file
+		>> fname
+			append output to file
+		2> fname
+			redirect stderr to file
+		2>>
+			redirect stderr append to file
+		>@ fid
+			redirect stdout to fid from `open ... "w"`
+		& (only at end)
+			run the program in the background
+
+	Notes:
+		If any command fails, `exec` returns error.
+		Any stderr output from subprocesses is considered an error.
+		Normally, globbing is handled by the shell. To glob, use [glob ...]
+==============
+-1.x.23- exit
+==============
+==============
+-1.x.24- expr
+==============
+Evaluate an expression.  This could be a mathematical expression.
+It could be a str.  Note, although expr allows multiple args
+(concatenated, then evaluated), using a single argument is faster
+(skips concatenation step) so using {} is recommended.
+
+	-+~!      (unary) negative, positive, bit-wise not, logical not
+	**        exponent
+	*/%       multiply/divide/remainder(pos)
+	+-        add/subtract
+	<<>>      left/right (signed)bitshift
+	<> <= >=  comparison, strings or nums ok
+	== !=     equality, all types ok
+	eq ne     str comparison
+	in ni     contained, negated contains (ni = not in)
+	&^|       bitwise operators
+	&&||      logical [and|or], numeric only
+	x?y:z     ternary, x must be bool or numeric
+	$$vname   variable indirection
+
+math functions (::tcl::mathfunc::*)
+	abs   acos    asin    atan
+	atan2 bool    ceil    cos
+	cosh  double  entier  exp
+	floor fmod    hypot   int
+	isqrt log     log10   max
+	min   pow     rand    round
+	sin   sinh    sqrt    srand
+	tan   tanh    wide
+
+
+examples:
+	set a 32
+	puts $a       # prints '$a'
+	expr $a       # prints 32
+	expr $a + 5   # prints 37
+	expr "$a + 5" # prints the string "32 + 5"
 ==================
--1.10.29- fileevent
+-1.x.25- fblocked
 ==================
-=================
--1.10.30- filename
-=================
+====================
+-1.x.26- fconfigure
+====================
+===============
+-1.x.27- fcopy
+===============
 ==============
--1.10.31- flush
+-1.x.28- file
 ==============
-============
--1.10.32- for
-============
+file subcommand ...
+	_________________
+	path manipulation
+		dirname
+		extension
+		join
+		nativename
+		rootname (rm extension)
+		split
+		tail  (basename)
+	_________
+	file info
+		atime
+		executable
+		exists
+		isdirectory
+		isfile
+		lstat
+		mtime
+		owned
+		readable
+		readlink
+		size
+		stat
+		type
+		writable
+	__________
+	filesystem
+		copy
+		delete
+		mkdir
+		rename
+===================
+-1.x.29- fileevent
+===================
+fileevent channelid eventname script
+	channelid: the id from `open` or `socket`
+	eventname: readable|writeable
+		NOTE: "EOF must be explicitly checked."
+
+	Set a callback script to run when event.
+==================
+-1.x.30- filename
+==================
+===============
+-1.x.31- flush
+===============
+flush fid
+=============
+-1.x.32- for
+=============
+for {init} {cond} {incr} {body}
+	init: a command to initialize variables
+	(variable is in the same scope as the for, exists after the for)
+	NOTE: useful command: incr, add value(default 1) to variable
+=================
+-1.x.33- foreach
+=================
+for {vnames} {values} {vnames} {values} ... {body}
+	Assign each vname to values in the following list in a round-robin fashion.
+	Take the longest.
+
+	Example:
+		foreach a {a b c} {b c} {0 1 2 3 4} {
+			puts "a=$a b=$b c=$c"
+		}
+	output:
+		a=a b=0 c=1
+		a=b b=2 c=3
+		a=c b=4 c=
+
 ================
--1.10.33- foreach
+-1.x.34- format
 ================
-===============
--1.10.34- format
-===============
-=============
--1.10.35- gets
-=============
-=============
--1.10.36- glob
-=============
-===============
--1.10.37- global
-===============
+format pattern args...
+This is sprintf for tcl.
+	%[-+ 0#]w.pc
+	c is the code, w = width, p = precision
+	-: left justify
+	+: right justify (according to tutorial) or print with a + (according to docs)
+	<space>: use a space for positive instead of +
+	0: 0-pad
+	#: Prefix ints with the type (0: octal, 0X: hex, 0b: binary)
+	   Always add decimal for floats
+	   for g, G also, do not eliminate trailing 0s
+	c: the type
+		s: string
+		d: decimal int
+		x: hex int
+		o: octal int
+		f: float
+==============
+-1.x.35- gets
+==============
+gets fileid [linevname]
+	return a stripped line.
+	If linevname, store line in the vname and return bytelength
+	instead.
+==============
+-1.x.36- glob
+==============
+glob [switches] pattern [pattern2 ...]
+	switches
+		-nocomplain (empty return if no match)
+		-types
+			d: dir
+			f: file
+			r: readable
+			w: writable
+		--  same as in most bash commands, end of flags
+	{a,b,...}     match one of the strings
+	.             wildcard or . if at beginning
+	~[loginid]    loginid's home dir, defaulting to current user
+================
+-1.x.37- global
+================
 global vname ...
 	make a variable refer to global variable inside a proc.
 
+=================
+-1.x.38- history
+=================
+==============
+-1.x.39- http
+==============
+============
+-1.x.40- if
+============
+0, no, false are falsey.
+Anything else is truthy.
+if {} [elseif {}...] else {}
+
+
+
+==============
+-1.x.41- incr
+==============
+similar to ++, useful in loops.
+==============
+-1.x.42- info
+==============
+Info is similar to dir in python. Subcommands:
+	args procname
+		List arguments of the proc
+	body procname
+		display body of a proc
+	class
+		Interact with a class, this has subcommands:
+			TODO
+	cmdcount
+		number of invocations in this interpreter
+	commands pat
+		list of names matching pat
+	complete cmd
+		Check whether cmd appears to be a complete command
+		(useful for getting a command from user)
+	coroutine
+		Get the name of the current coroutine (empty if None)
+	default proc arg varname
+		Check for default value of arg for proc.
+		Return true if has a default value and store in varname
+		else false
+	errorstack
+	exists varname
+		check if variable exists
+	frame [level]
+		if level, then a dict:
+			type: source|proc|eval|precompiled
+			line:
+				lineno, relative to start of file if type==source
+				otherwise start of the proc/eval string
+				absent if precompiled
+			file:
+				only for source: normalized path of the sourced file
+			cmd
+				the command being run
+			proc
+				procname if frame inside a proc
+			lambda
+				the lambd def, if called inside a lambda
+			level
+				only if `info level` includes this frame
+		else the current frame level
+	functions [pat]
+		List of ::tcl::mathfunc::* matching pat if given
+	globals [pat]
+		list of global vars matching pat if given
+	hostname
+		the hostname
+	level [num]
+		get current level num or the proc/args for the given level
+	library
+		path of the standard tcl script dir
+	loaded
+		return list [(fname, pkname)] of loaded packages
+	locals [pat]
+		list of locals matching [pat]
+	nameofexecutable
+		name of thing that invoked tcl
+	object subcmd obj [arg...]
+		TODO
+	patchlevel
+		$tcl_patchLevel
+	procs [pat]
+		list procs matching pat if given
+	script [fname]
+		current fname of script being called
+		or if fname is given, modify the return value "for the duration of the active invocation"
+	sharedlibextension
+		extension of shared lib (.so or .dll)
+	tclversion
+		$tcl_version
+	vars
+		list of variables (combo of globals and locals)
 ================
--1.10.38- history
+-1.x.43- interp
 ================
-=============
--1.10.39- http
-=============
-===========
--1.10.40- if
-===========
-=============
--1.10.41- incr
-=============
-=============
--1.10.42- info
-=============
+The interp command works with tcl interpreter(s).  Each interpreter
+has a name, usually referred to as a "path".  This is just a list
+of interp names from root.  When referring to other interpreters,
+the "path" is RELATIVE.  This means that there is no way for
+an interp to directly refer to parents or siblings.
+The parent interp must do any setup such as aliasing to allow such
+interpreters to refer to each other.
+
+An empty list refers to the current interpreter.
+
+-----------------
+safe interpreters
+-----------------
+Safe interpreters are interpreters running in safe mode.  They cannot
+do fileio or run subprocs.
+?? but then docs say ?? "The dangerous functionality is not removed from the safe interpreter; instead, it is hidden..."
+The goal of safe interpreters seems to be to run untrusted code such as from a user...
+
+-------
+aliases
+-------
+Aliases are expanded only in the child interpreter and NEVER
+in the parent interpreter.
+
+--------------
+child commands
+--------------
+When creating an interpreter, a subcommand for the interpreter is created as well.
+With some minor differences, this is basically just an alias for the interp
+command, except with [path] auto-filled with the corresponding interp.
+child subcommands:
+	aliases
+	alias aliasID
+	alias aliasID {}
+	alias aliasID alias parcmd [args...]
+		child calls parent cmd
+	bgerror [cmd [args...]]
+	eval cmd [args...]
+	expose hiddenName [exposedName]
+	hide exposedname [hiddenname]
+	hidden
+	invokehidden [-option...] hiddenName [args...]
+	issafe
+	limit tp [-option value...]
+	marktrusted
+	recursionlimit [limit]
+
+==============================
+-1.x.43.1- subinterp management
+==============================
+____________________________________________
+interp cancel [-unwind] [--] [path] [result]
+	Cancel the script being evaluated in the corresponding interp.
+	with -unwind, disregard any catches etc.
+	If result is given, use it as the error message string.
+_________________________________
+interp create [-safe] [--] [path]
+	Create a child interpreter.  The parent must exist.  A "child command"
+	is created in its immediate parent and is the same as the
+	interpreter's direct name (last item in [path])
+	example:
+	interp create {a b c d}->
+		creates interpreter named "d" under {a b c}
+		Interpreter {a b c} gets the "d" command which invokes the "d" interpreter
+	path defaults to "interpx" where x is some number
+	Error if path already exists.
+____________________
+interp delete [path...]
+	delete interpreters recursively.  Error if not exist.
+_____________________________
+interp eval path arg [arg...]
+	concat args and run under the given interp
+	same as `interpcmd eval arg [arg...]`
+__________________
+interp exists path
+	check if the interpreter exists.
+____________________
+interp issafe [path]
+	return whether interp is safe.
+______________________________________________
+interp limit path limitType [-option value...]
+	Check/Set limits on interpreter.  When reached, an error is raised.
+	limitType:
+		command (number of commands allowed)
+		time (absolute time)
+	options:
+		-command script
+			callback for reaching limit.  Might modify/increase limits
+		-granularity g
+			how frequently the limits are checked to limit limit-check overhead
+			(but what are the units??)
+		-milliseconds
+			specifies number of msecs, requires -seconds
+		-seconds
+			The last unix timestamp that interp is allowed to run.
+			Empty for no limit.
+		-value
+			number of commands that the interp can execute or empty for no limit
+_______________________
+interp marktrusted path
+	Mark the interp as trusted.  Only works if called
+	by a trusted interp.
+_____________________________________
+interp recursionlimit path [newlimit]
+	Set/check recursion limit
+____________________
+interp slaves [path]
+	list all child interpreters for [path]
+______________________
+interp children [path]
+	synonym for slaves
+
+=================
+-1.x.43.2- aliases
+=================
+____________________________
+interp alias srcPath aliasID
+	Return the targetcmd of the specified alias.
+________________________________
+interp alias srcpath aliasID {}
+	Delete the alias
+_________________________________________________________
+interp alias srcpath srccmd targetpath targetcmd [arg...]
+	Create an alias in src that calls a command in target
+	Any arguments to srccmd will be appended to `targetcmd [arg...]`
+	Return an aliasID
+_____________________
+interp aliases [path]
+	Return a list of aliasIDs
+__________________________
+interp target path aliasID
+	Return {path cmd} of the alias.
+
+================
+-1.x.43.3- hiding
+================
+Used to hide commands.
+Hidden commands still have a name to refer to the
+corresponding command, it just can't be called.
+In general, this should probably be the hidden and
+exposed name should probably be the same.  Commands
+fail if the target name already exists.
+
+NOTE: hiding only works on commands in the global namespace.
+
+______________________________________________
+interp expose path hiddenName [exposedCmdName]
+	Add an "exposed name" for hidden command.
+_______________________________________________
+interp hide path exposedCmdName [hiddenCmdName]
+	Hide an "exposed command" under hiddenCmdName
+__________________
+interp hidden path
+	return a list of hidden names
+_____________________________________________________________
+interp invokehidden path [-option ...] hiddenCmdName [arg...]
+	Invoke a hidden command with given args in current namespace
+	options:
+		-namespace
+			the namespace to run in
+		-global
+			Run in the global namespace (takes precedence over -namespace)
+		--
+
+=================
+-1.x.43.4- sharing
+=================
+_______________________________________
+interp share srcpath channelid destpath
+	Share a channel in interp src with interp dest
+__________________________________________
+interp transfer srcpath channelid destpath
+	Same as share, except close the channel in src interp
+
 ===============
--1.10.43- interp
+-1.x.43.9- other
 ===============
+__________________________________
+interp bgerror path [cmd [args...]]
+	Set the bgerror handler to `cmd [args...]` if given
+	Otherwise return the current handler.
+_________________________________
+interp debug path [-frame] [bool]
+	Return current setting if bool not given, otherwise,
+	set whether frame-level stack info is captured.
+	(affects info frame)
 =============
--1.10.44- join
+-1.x.44- join
 =============
 
 ================
--1.10.45- lappend
+-1.x.45- lappend
 ================
 lappend varname i1 i2 i3...
 	NOTE1: varname, not lst as argument
 	NOTE2: lappend is list append, NOT left append
 
 ================
--1.10.46- lassign
+-1.x.46- lassign
 ================
 lassign lst [vnames...]
 	Assign each item in lst to each vname.
@@ -1960,14 +1658,14 @@ lassign lst [vnames...]
 	If more list items than vnames, return a list of unassigned items.
 
 ===============
--1.10.47- lindex
+-1.x.47- lindex
 ===============
 lindex lst idx1 idx2, ...
 	Get an indexed item in the (nested) list
 	get lst[idx1][idx2]...
 
 ================
--1.10.48- linsert
+-1.x.48- linsert
 ================
 linsert lst idx i1 i2 i3...
 	Insert items in to the idxth index.
@@ -1975,20 +1673,20 @@ linsert lst idx i1 i2 i3...
 	if >= length, or 'end', then put at end
 
 =============
--1.10.49- list
+-1.x.49- list
 =============
 list i1 i2 i3...
 	Create a list with the given items.
 	Perform any necessary quoting etc.
 
 ================
--1.10.50- llength
+-1.x.50- llength
 ================
 llength lst
 	Get the length of lst
 
 =============
--1.10.51- lmap
+-1.x.51- lmap
 =============
 lmap [vname1 lst1]... body
 
@@ -1998,35 +1696,35 @@ Shorter lists are extended with empty string.
 Return a list of each evaluation.
 
 =============
--1.10.52- load
+-1.x.52- load
 =============
 ===============
--1.10.53- lrange
+-1.x.53- lrange
 ===============
 lrange lst i1 i2
 	Like list slicing, both indices are included.
 
 ================
--1.10.54- lrepeat
+-1.x.54- lrepeat
 ================
 lrepeat count i1...
 Repeat the given items into a list.
 like python `lst * count`
 
 =================
--1.10.55- lreplace
+-1.x.55- lreplace
 =================
 lreplace lst first last arg1...
 	like python slice assignment, except `last` index is inclusive.
 
 =================
--1.10.56- lreverse
+-1.x.56- lreverse
 =================
 lreverse lst
 Reverse the list.
 
 ================
--1.10.57- lsearch
+-1.x.57- lsearch
 ================
 lsearch ?opts? lst pat
 	Search for the index of item that matches pat.
@@ -2065,7 +1763,7 @@ lsearch ?opts? lst pat
 		                requires -index option.
 
 =============
--1.10.58- lset
+-1.x.58- lset
 =============
 lset varname [indices...] value
 	If no indices same as `set varname value`
@@ -2074,7 +1772,7 @@ lset varname [indices...] value
 	1 past the end can be used to append the value.
 
 ==============
--1.10.59- lsort
+-1.x.59- lsort
 ==============
 lsort ?opts? lst
 	return a sorted list
@@ -2094,13 +1792,13 @@ lsort ?opts? lst
 		-unique     remove dups
 
 ===============
--1.10.60- memory
+-1.x.60- memory
 ===============
 ===========
--1.10.61- my
+-1.x.61- my
 ===========
 ==================
--1.10.62- namespace
+-1.x.62- namespace
 ==================
 Manage namespaces for commands/variables.
 
@@ -2128,8 +1826,43 @@ variables, and child namespaces under the given namespaces.
 
 _________________________________________
 namespace ensemble <subcommand> [arg ...]
-Create /manage an "ensemble" out of a namespace.
-TODO
+Create/manage an "ensemble" out of the current namespace.
+	___________________
+	create [opt val...]
+		Create an ensemble. The main namespace becomes the command.
+	______________________________
+	configure ensemblecommand [opt val...]
+		Change or query options
+	______________________
+	exists ensemblecommand
+		return bool
+	_______
+	options
+		shared:
+			-map
+				a dict for subcommand to a list of prefix words to full name
+			-parameters
+				list of named arguments between ensemble and subcommand
+			-subcommands
+				list of subcommands
+			-unknown
+				fallback command
+		create only:
+			-command
+				Specify the ensemble command created.
+				It defaults to the fully qualified current namespace.  If not fully qualified,
+				then the command is in the current namespace.
+				example:
+					namespace eval wut { namespace ensemble create -command wut }
+				result:
+					wut::wut
+				example:
+					namespace eval wut { namespace ensemble create }
+				result:
+					::wut
+		configure only:
+			-namespace
+				get namespace of the command.
 
 ________________________________________
 namespace eval <namespace> arg [args...]
@@ -2199,72 +1932,140 @@ Get the fully qualified <name>
 	treat name as a command or variable, default is command.
 
 
-=============
--1.10.63- next
-=============
-===============
--1.10.64- nextto
-===============
-=============
--1.10.65- open
-=============
+==============
+-1.x.63- next
+==============
 ================
--1.10.66- package
+-1.x.64- nextto
 ================
-============
--1.10.67- pid
-============
+==============
+-1.x.65- open
+==============
+open filename ?access? ?mode?
+	access: rwa+
+	mode: chmod perms default 0664
+
+	returns a fileid
+
+open |{cmd arg1 arg2...} [access]
+	Open a BUFFERED pipe to a subprocess
+
 =================
--1.10.68- platform
+-1.x.66- package
 =================
+_______________________________
+require [-exact] name [version]
+	import a package with optional version.
+	Look for same major version number or exact if `-exact`
+_______________________________
+provide name [version]
+	declare a package.  If already loaded, then return the version
+	otherwise empty string.
+_______________________________
+ifneeded pkg version script
+	register a script to load the package if it is ever required.
+	This should go in the pkgIndex.tcl and is usually added
+	automatically by pkg_mkIndex
+
 =============
--1.10.69- proc
+-1.x.67- pid
 =============
+==================
+-1.x.68- platform
+==================
+==============
+-1.x.69- proc
+==============
 proc procname {{arg1 [defaultvalue]} ...} {body}
 Create a procedure that takes the given arguments and calls the body.
 If no return, then the return value is the return value of the last command in the body.
 
 A special argument named "args" can be used to indicate "all remaining arguments"
 
+==============
+-1.x.70- puts
+==============
+puts [-nonewline] [channelid] msg
+	msg must be a single string.
+	channelid must be from `open` or `socket` or one of [stdout | stderr].
 =============
--1.10.70- puts
+-1.x.71- pwd
 =============
-============
--1.10.71- pwd
-============
+pwd
+==============
+-1.x.72- read
+==============
+read [-nonewline] fid
+read fid nbytes
+	read all remaining data
+================
+-1.x.73- regexp
+================
+regexp ?switches? exp str ?matchvar? ?submatch...?
+	matchvar: store matched string into this variable
+	submatch are variable names for groups
+==================
+-1.x.74- registry
+==================
+================
+-1.x.75- regsub
+================
+regsub ?switches? exp string replacement outvar
+	replace matches of exp in string with replacement
+	store result in outvar
+
+	^$.*+[^](), no need for escapes for regexp meaning.
+================
+-1.x.76- rename
+================
+================
+-1.x.77- return
+================
+return [-code code] [-opt opts] [result]
+
+result defaults to the empty string
+return will also interrupt a file being sourced
+
+_____
+-code
+	ok | 0
+	error | 1
+	return | 2
+	break | 3
+	continue | 4
+
+NOTE:
+	return does not exactly behave as break/continue/error, etc
+	while {1==1} {break} -> breaks the while as normal
+		vs
+	while {1==1} {return -code break} -> errors out: invoked "break" outside of a loop
+	-code return:
+		decrement -level, if 0, then use -code as the procedure's -code.
+		Otherwise, -code is still return
+_______
+options
+	-errorcode errorlist
+	-errorinfo stacktraceinfo
+	-errorstack stacklist
+	-level level
+	-options dict
+==============
+-1.x.78- safe
+==============
+==============
+-1.x.79- scan
+==============
+==============
+-1.x.80- seek
+==============
+seek fid offset [origin]
+	origin: start|current|end
+==============
+-1.x.81- self
+==============
 =============
--1.10.72- read
+-1.x.82- set
 =============
-===============
--1.10.73- regexp
-===============
-=================
--1.10.74- registry
-=================
-===============
--1.10.75- regsub
-===============
-===============
--1.10.76- rename
-===============
-===============
--1.10.77- return
-===============
-=============
--1.10.78- safe
-=============
-=============
--1.10.79- scan
-=============
-=============
--1.10.80- seek
-=============
-=============
--1.10.81- self
-=============
-============
--1.10.82- set
-============
 set vname [value]
 
 If value is omitted, then return the variable value.
@@ -2274,108 +2075,234 @@ Inside a proc:
 	set or create a local variable. This can overwrite an argument.
 
 Inside a namespace
-	Create a namespace variable
+	Create a namespace variable same as `variable`
 
 See also
--1.10.104- variable
+-1.x.104- variable
 
 ===============
--1.10.83- socket
+-1.x.83- socket
 ===============
+socket -server command [options] port
+	Create a socket server.
+	command: callback on incoming connection with arguments:
+		channel address port
+
+socket [options] host port
+	Create a socket client.
+
 ===============
--1.10.84- source
+-1.x.84- source
 ===============
+source fname
+	source a file
 ==============
--1.10.85- split
+-1.x.85- split
 ==============
 split strlist ?splitchars?
 	like python str.split(splitchars), EXCEPT splitchar is a set
 	of characters to split on rather than a str to split on.
 
 ===============
--1.10.86- string
+-1.x.86- string
 ===============
+_________________
+string length str
+__________________
+string index str i
+	Get the character at index i.
+	The index can be: int, end, or end-int
+	examples:
+		string index "mystr" end -> r
+		string index "mystr" end-1 -> t
+___________________________
+string range str first last
+	Slice a string.
+	both indices are INCLUSIVE
+	Indexing is the same as `string index ...`
+____________________
+string compare s1 s2
+	Returns -1, 0, 1
+__________________
+string first s1 s2
+	Index of first occurrence of s1 in s2
+__________________
+string last s1 s2
+	Index of last occurrence of s1 in s2
+____________________
+string wordend str i
+	index of first character not in the word at index i.
+	if no word at i, then return i+1
+______________________
+string wordstart str i
+	index of first character not in the word at index i.
+	if no word at i, then return i
+___________________________________________________________
+string match [-nocase] pattern string
+	"globbing"
+	*: any sequence
+	?: any single char
+	[chars]: same as bash [abca-z,etc] group, ranges allowed etc.
+	\: escape
+__________________
+string tolower str
+__________________
+string toupper str
+___________________________
+string trim str ?trimChars?
+_______________________________
+string trimleft str ?trimChars?
+_______________________________
+string trimright str ?trimChars?
+
+
 ==============
--1.10.87- subst
+-1.x.87- subst
 ==============
 ===============
--1.10.88- switch
+-1.x.88- switch
 ===============
+switch str pat1 body1 pat2 body2 ...
+no fallthrough
 =================
--1.10.89- tailcall
+-1.x.89- tailcall
 =================
 =============
--1.10.90- tell
+-1.x.90- tell
 =============
+tell fid
 ==============
--1.10.91- throw
+-1.x.91- throw
 ==============
 =============
--1.10.92- time
+-1.x.92- time
 =============
 =================
--1.10.93- timerate
+-1.x.93- timerate
 =================
 ===========
--1.10.94- tm
+-1.x.94- tm
 ===========
 ==============
--1.10.95- trace
+-1.x.95- trace
 ==============
 ==================
--1.10.96- transchan
+-1.x.96- transchan
 ==================
 ============
--1.10.97- try
+-1.x.97- try
 ============
+try {body} {handler}? ?finally {script}?
+
+handlers
+--------
+on code varlist script
+	code:
+		[int|ok|error|return|break|continue]
+		(ok-continue are 0-4)
+	varlist
+
+trap pattern varlist script
+	If error and prefix of -errorcode matches pattern.
+	error codes are lists {type data...}
+	ARITH code msg
+		codes:
+			DIVZERO
+			DOMAIN
+			IOVERFLOW
+			OVERFLOW
+			UNKNOWN
+	CHILDKILLED pid signame msg
+		child killed by a signal
+	CHILDSTATUS pid code
+		child exited non-zero
+	CHILDSUSP pid signame msg
+		child suspended by a signal
+	NONE
+	POSIX ename msg
+		ename: a posix error such as ENOENT
+	TCL ...
+		some internal tcl error
+
+varlist:
+	[message_varname [options_varname]]
+	store the corresponding values into the provided variables if present and valid variable names.
+
+examples:
+	try {
+		...
+	} trap {POSIX EISDIR} {} {
+		...
+	} trap {POSIX ENOENT} {} {
+		...
+	} on error {} {
+		...
+	} finally {
+		...
+	}
 ================
--1.10.98- unknown
+-1.x.98- unknown
 ================
 ===============
--1.10.99- unload
+-1.x.99- unload
 ===============
 ===============
--1.10.100- unset
+-1.x.100- unset
 ===============
 ================
--1.10.101- update
+-1.x.101- update
 ================
 =================
--1.10.102- uplevel
+-1.x.102- uplevel
 =================
+uplevel ?level? arg ?arg...?
+	Execute a command in a different stack frame.
+	The args are concatenated into a command, prefer to use {}
+
+	level:
+		int     N levels above current
+		#int    Nth level (absolute) (#0 = global)
 ===============
--1.10.103- upvar
+-1.x.103- upvar
 ===============
+upvar [level=1] othervar myvar [othervar myvar]...
+	This is like creating a reference variable in c++ or
+	`local -n myvar=othervar` in bash.  If level is 0, then it would
+	just be aliases over variables in the current scope.  If othervar
+	is a fully-qualified name, then level does not matter.  `myvar`
+	must not already exist.
 ==================
--1.10.104- variable
+-1.x.104- variable
 ==================
 variable vname [value]
 
 Create a variable with the given name.  If value is omitted, it is "left undefined".
 
 Inside a proc:
-	Create a variable in the corresponding namespace, similar to the `global` command
+	Create a variable in proc's namespace and add a ref
+	to in proc body.  Error if name clashes with an argument.
 
 Inside a namespace
-	Create/set a variable local to the namespace.
+	Create a namespace variable, same as `set`
 
 see also
--1.10.82- set
+-1.x.82- set
 
 ===============
--1.10.105- vwait
+-1.x.105- vwait
 ===============
 ===============
--1.10.106- while
+-1.x.106- while
 ===============
+while {cond} {body}
 ===============
--1.10.107- yield
+-1.x.107- yield
 ===============
 =================
--1.10.108- yieldto
+-1.x.108- yieldto
 =================
 ==============
--1.10.109- zlib
+-1.x.109- zlib
 ==============
 
 
@@ -3694,6 +3621,60 @@ Text widget:
 	ToggleSelection
 	Undo
 
+===============
+-2.x- reference
+===============
+==========
+-2.x.1- wm
+==========
+The window manager manages windows...
+On Windows 10?, window manager pushes windows a few pixels to the right.
+tk.Tk().geometry('+0+0') does not place the window at topleft.
+in tkinter, wm commands don't have the wm prefix:
+	ie: to do wm attributes, just do tk.Tk().attributes(...)
+
+attributes: set/get various attributes:
+	use no args to find valid attributes (flattened Nx2 array)
+	Options vary by OS
+	unix (tested on wsl ubuntu):
+		-alpha 0-1  (tested on XWayland on arch)
+		-topmost (bool)
+		-zoomed (?bool?)
+		-fullscreen (?bool?)
+		-type (??)
+	options on windows
+		-fullscreen (bool)
+		-topmost (bool)
+		-toolwindow (bool) "toolwindow style window", like a popup can alt tab to it
+		                   but it will not show up in bottom bar.
+		-disabled (bool)
+		-alpha (0-1)
+		-transparentcolor (index)
+	NOTE:
+		fullscreen, topmost:
+			These can be set whether the window is withdrawn or not.
+			However, while withdrawn, they will always be 0. After deiconify,
+			they will become the "actual" value
+		alpha
+			Arch + Xwayland:
+				Setting alpha immediately seems to do nothing. Instead, at least
+				call an update() before setting alpha.
+			windows:
+				Can set it immediately, no problem
+
+deiconify()
+geometry: similar to winfo_geometry, but allows setting geometry
+	<width>x<height>+x+y, can ommit width/height or x/y
+iconbitmap: specify a bitmap for window icon
+iconify()
+maxsize(width, height)
+minsize(width, height)
+resizable(dowidth, doheight): allow width/height to be resizeable
+state(state): normal, iconic, withdrawn, icon, or zoomed(win/macos)
+title(title): set window title
+
+overrideredirect: ignore window manager->no top ribbon, doesn't show
+	up in list of windows, etc, attributes are invalid.
 ===========
 -3- tkinter
 ===========
@@ -3926,7 +3907,7 @@ would call someotherfunc with corresponding args
 -3.3- mainloop
 ===============
 `mainloop(N)` runs the application until N tk interpreters remain.
-(see -1.9.3- interp) and defaults to 0.
+(see -1.x.43- interp) and defaults to 0.
 
 NOTE: tk.Tk() also creates a new interpreter so they count as well.
 
