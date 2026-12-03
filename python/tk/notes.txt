@@ -136,6 +136,12 @@ Contents
 -1.x.107- yield
 -1.x.108- yieldto
 -1.x.109- zlib
+-1.x.110- ::oo
+-1.x.110.1- ::oo::class
+-1.x.110.2- ::oo::define
+-1.x.110.3- ::oo::object
+-1.x.110.4- ::oo::Slot
+-1.x.110.5- ::oo::copy
 -2- tk
 -2.1- options
 -2.1.0- values
@@ -745,21 +751,48 @@ subprocess io
 ==============
 -1.10- objects
 ==============
-Object oriented commands are in the ::oo namespace.
+-1.x.61- my
+-1.x.63- next
+-1.x.64- nextto
+-1.x.81- self
+-1.x.110- ::oo
+-1.x.110.1- ::oo::class
+-1.x.110.2- ::oo::define
+-1.x.110.3- ::oo::object
+-1.x.110.4- ::oo::Slot
+-1.x.110.5- ::oo::copy
 
-TODO
+Make instances of `::oo::class` as new classes.
+`::oo::class` constructor takes defscripts for `::oo::define`
 
-::oo::class
-::oo::copy
-::oo::define
-::oo::objdefine
-::oo::object
-::oo::Slot
+--------------
+define a class
+--------------
+::oo::class create myclass {
+	...defscripts...
 
+	constructor {args} {body}
+	destructor {body}
+	method <cloned> {inst} {copy constructor body}
+	method methodname {args} {body}
+}
 
-================
+-----------
+instantiate
+-----------
+set myinstance [myclass new {args...}]
+
+-------------
+call a method
+-------------
+$myinstance methodname args...
+
+Inside a method, use my
+to call a method of current object.
+
+===============
 -1.x- reference
-================
+===============
 Some other noteworthy commands:
 	-1.x.6- binary
 	-1.x.7- break
@@ -795,9 +828,9 @@ after info id
 	"Must not have triggered yet or been cancelled."
 	Return a list of {script [idle|timer]}
 
-===============
+==============
 -1.x.2- append
-===============
+==============
 append vname v1 v2 v3 ...
 	concatenate vi and append to variable named vname
 	NOTE: "more efficient than" `set vname "${vname}newdata"
@@ -1144,9 +1177,9 @@ eval [args...]
 	Join args with a space and execute as a command.
 	use [list args...] to quote as desired.
 
-==============
+=============
 -1.x.22- exec
-==============
+=============
 exec [switches] arg1 [arg2...]
 	Run subprocesses similar to a shell command line.
 	Words are split as per tcl rules.
@@ -1181,12 +1214,12 @@ exec [switches] arg1 [arg2...]
 		If any command fails, `exec` returns error.
 		Any stderr output from subprocesses is considered an error.
 		Normally, globbing is handled by the shell. To glob, use [glob ...]
-==============
+=============
 -1.x.23- exit
-==============
-==============
+=============
+=============
 -1.x.24- expr
-==============
+=============
 Evaluate an expression.  This could be a mathematical expression.
 It could be a str.  Note, although expr allows multiple args
 (concatenated, then evaluated), using a single argument is faster
@@ -1223,18 +1256,18 @@ examples:
 	expr $a       # prints 32
 	expr $a + 5   # prints 37
 	expr "$a + 5" # prints the string "32 + 5"
-==================
+=================
 -1.x.25- fblocked
-==================
-====================
+=================
+===================
 -1.x.26- fconfigure
-====================
-===============
+===================
+==============
 -1.x.27- fcopy
-===============
 ==============
+=============
 -1.x.28- file
-==============
+=============
 file subcommand ...
 	_________________
 	path manipulation
@@ -1267,32 +1300,32 @@ file subcommand ...
 		delete
 		mkdir
 		rename
-===================
+==================
 -1.x.29- fileevent
-===================
+==================
 fileevent channelid eventname script
 	channelid: the id from `open` or `socket`
 	eventname: readable|writeable
 		NOTE: "EOF must be explicitly checked."
 
 	Set a callback script to run when event.
-==================
+=================
 -1.x.30- filename
-==================
-===============
+=================
+==============
 -1.x.31- flush
-===============
+==============
 flush fid
-=============
+============
 -1.x.32- for
-=============
+============
 for {init} {cond} {incr} {body}
 	init: a command to initialize variables
 	(variable is in the same scope as the for, exists after the for)
 	NOTE: useful command: incr, add value(default 1) to variable
-=================
+================
 -1.x.33- foreach
-=================
+================
 for {vnames} {values} {vnames} {values} ... {body}
 	Assign each vname to values in the following list in a round-robin fashion.
 	Take the longest.
@@ -1306,9 +1339,9 @@ for {vnames} {values} {vnames} {values} ... {body}
 		a=b b=2 c=3
 		a=c b=4 c=
 
-================
+===============
 -1.x.34- format
-================
+===============
 format pattern args...
 This is sprintf for tcl.
 	%[-+ 0#]w.pc
@@ -1326,16 +1359,16 @@ This is sprintf for tcl.
 		x: hex int
 		o: octal int
 		f: float
-==============
+=============
 -1.x.35- gets
-==============
+=============
 gets fileid [linevname]
 	return a stripped line.
 	If linevname, store line in the vname and return bytelength
 	instead.
-==============
+=============
 -1.x.36- glob
-==============
+=============
 glob [switches] pattern [pattern2 ...]
 	switches
 		-nocomplain (empty return if no match)
@@ -1348,34 +1381,34 @@ glob [switches] pattern [pattern2 ...]
 	{a,b,...}     match one of the strings
 	.             wildcard or . if at beginning
 	~[loginid]    loginid's home dir, defaulting to current user
-================
+===============
 -1.x.37- global
-================
+===============
 global vname ...
 	make a variable refer to global variable inside a proc.
 
-=================
+================
 -1.x.38- history
-=================
-==============
+================
+=============
 -1.x.39- http
-==============
-============
+=============
+===========
 -1.x.40- if
-============
+===========
 0, no, false are falsey.
 Anything else is truthy.
 if {} [elseif {}...] else {}
 
 
 
-==============
+=============
 -1.x.41- incr
-==============
+=============
 similar to ++, useful in loops.
-==============
+=============
 -1.x.42- info
-==============
+=============
 Info is similar to dir in python. Subcommands:
 	args procname
 		List arguments of the proc
@@ -1449,9 +1482,9 @@ Info is similar to dir in python. Subcommands:
 		$tcl_version
 	vars
 		list of variables (combo of globals and locals)
-================
+===============
 -1.x.43- interp
-================
+===============
 The interp command works with tcl interpreter(s).  Each interpreter
 has a name, usually referred to as a "path".  This is just a list
 of interp names from root.  When referring to other interpreters,
@@ -1499,9 +1532,9 @@ child subcommands:
 	marktrusted
 	recursionlimit [limit]
 
-==============================
+===============================
 -1.x.43.1- subinterp management
-==============================
+===============================
 ____________________________________________
 interp cancel [-unwind] [--] [path] [result]
 	Cancel the script being evaluated in the corresponding interp.
@@ -1564,9 +1597,9 @@ ______________________
 interp children [path]
 	synonym for slaves
 
-=================
+==================
 -1.x.43.2- aliases
-=================
+==================
 ____________________________
 interp alias srcPath aliasID
 	Return the targetcmd of the specified alias.
@@ -1585,9 +1618,9 @@ __________________________
 interp target path aliasID
 	Return {path cmd} of the alias.
 
-================
+=================
 -1.x.43.3- hiding
-================
+=================
 Used to hide commands.
 Hidden commands still have a name to refer to the
 corresponding command, it just can't be called.
@@ -1616,9 +1649,9 @@ interp invokehidden path [-option ...] hiddenCmdName [arg...]
 			Run in the global namespace (takes precedence over -namespace)
 		--
 
-=================
+==================
 -1.x.43.4- sharing
-=================
+==================
 _______________________________________
 interp share srcpath channelid destpath
 	Share a channel in interp src with interp dest
@@ -1626,9 +1659,9 @@ __________________________________________
 interp transfer srcpath channelid destpath
 	Same as share, except close the channel in src interp
 
-===============
+================
 -1.x.43.9- other
-===============
+================
 __________________________________
 interp bgerror path [cmd [args...]]
 	Set the bgerror handler to `cmd [args...]` if given
@@ -1797,6 +1830,10 @@ lsort ?opts? lst
 ===========
 -1.x.61- my
 ===========
+Call a method of current object
+example:
+	my variable varname
+
 ==================
 -1.x.62- namespace
 ==================
@@ -1932,15 +1969,21 @@ Get the fully qualified <name>
 	treat name as a command or variable, default is command.
 
 
-==============
+=============
 -1.x.63- next
-==============
-================
+=============
+next args...
+
+Call corresopnding method of superclass with arguments
+
+===============
 -1.x.64- nextto
-================
-==============
+===============
+same as next, except take a specific super class to call.
+
+=============
 -1.x.65- open
-==============
+=============
 open filename ?access? ?mode?
 	access: rwa+
 	mode: chmod perms default 0664
@@ -1950,9 +1993,9 @@ open filename ?access? ?mode?
 open |{cmd arg1 arg2...} [access]
 	Open a BUFFERED pipe to a subprocess
 
-=================
+================
 -1.x.66- package
-=================
+================
 _______________________________
 require [-exact] name [version]
 	import a package with optional version.
@@ -1967,60 +2010,60 @@ ifneeded pkg version script
 	This should go in the pkgIndex.tcl and is usually added
 	automatically by pkg_mkIndex
 
-=============
+============
 -1.x.67- pid
-=============
-==================
+============
+=================
 -1.x.68- platform
-==================
-==============
+=================
+=============
 -1.x.69- proc
-==============
+=============
 proc procname {{arg1 [defaultvalue]} ...} {body}
 Create a procedure that takes the given arguments and calls the body.
 If no return, then the return value is the return value of the last command in the body.
 
 A special argument named "args" can be used to indicate "all remaining arguments"
 
-==============
+=============
 -1.x.70- puts
-==============
+=============
 puts [-nonewline] [channelid] msg
 	msg must be a single string.
 	channelid must be from `open` or `socket` or one of [stdout | stderr].
-=============
+============
 -1.x.71- pwd
-=============
+============
 pwd
-==============
+=============
 -1.x.72- read
-==============
+=============
 read [-nonewline] fid
 read fid nbytes
 	read all remaining data
-================
+===============
 -1.x.73- regexp
-================
+===============
 regexp ?switches? exp str ?matchvar? ?submatch...?
 	matchvar: store matched string into this variable
 	submatch are variable names for groups
-==================
+=================
 -1.x.74- registry
-==================
-================
+=================
+===============
 -1.x.75- regsub
-================
+===============
 regsub ?switches? exp string replacement outvar
 	replace matches of exp in string with replacement
 	store result in outvar
 
 	^$.*+[^](), no need for escapes for regexp meaning.
-================
+===============
 -1.x.76- rename
-================
-================
+===============
+===============
 -1.x.77- return
-================
+===============
 return [-code code] [-opt opts] [result]
 
 result defaults to the empty string
@@ -2049,23 +2092,37 @@ options
 	-errorstack stacklist
 	-level level
 	-options dict
-==============
+=============
 -1.x.78- safe
-==============
-==============
+=============
+=============
 -1.x.79- scan
-==============
-==============
+=============
+=============
 -1.x.80- seek
-==============
+=============
 seek fid offset [origin]
 	origin: start|current|end
-==============
+=============
 -1.x.81- self
-==============
 =============
+Inspect a method call
+
+subcommands:
+	call
+		Return a pair of {methodname impls} {index}
+	caller
+	class
+	filter
+	method
+	namespace
+	next
+	object
+	target
+
+============
 -1.x.82- set
-=============
+============
 set vname [value]
 
 If value is omitted, then return the variable value.
@@ -2305,15 +2362,106 @@ while {cond} {body}
 -1.x.109- zlib
 ==============
 
+==============
+-1.x.110- ::oo
+==============
+=======================
+-1.x.110.1- ::oo::class
+=======================
+This is the class of all classes.
+methods:
+	create name args...
+	new args...
+	createWithNamespace name nsName ...
+
+args are lines of ::oo::define arguments.
+
+========================
+-1.x.110.2- ::oo::define
+========================
+define class defscript
+define class subcommand arg...
+objdefine obj defscript
+objdefine obj subcommand arg...
+
+define works on classes
+objdefine works on instances
+
+Some values are "slotted". (exported method names, variables, etc)
+slotOperation can be:
+	-append
+	-clear
+	-set
+
+-----------
+defscripts:
+-----------
+Generally defined methods with names are exported automatically
+if starting with a lowercase letter.  Otherwise, they are hidden/private
+methods are called inside the object's special namespace and otherwise
+in the definition's namespace.
+
+constructor {args} {body}
+	Constructor for the class
+	Use `next` to call superclasses' constructors
+destructor {body}
+	Destruct the object.
+	Use `next` to call superclasses' destructors
+variable [-slotOperation] name...
+	Declare member variables of the class.
+	default appends
+
+deletemethod name...
+method name arglist body
+	similar to `proc`
+	-1.2- procs
+forward name cmdName arg...
+	A forwarded method
+renamemethod from to
+	rename a method
+
+export name...
+unexport name...
+	make a method callable using an instance's name
+filter [-slotOperation] names...
+	Modify list of slotted operations (default append)
+
+self subcmd arg ...
+self script
+	?analogous to objdefine?
+
+superclass [-slotOperation] name...
+	default replace
+mixin [-slotOperation] classname ...
+	modify list of slotted mixin classes (default replace)
+
+========================
+-1.x.110.3- ::oo::object
+========================
+default base class of all classes
+
+exported methods:
+	destroy
+
+non-exported methods:
+	eval ...
+		concats args and calls in instance namespace
+	unknown [methodname] arg...
+		called when a method/args are unknown
+	variable [vname...]
+		link each variable into callers context
+	varname vname
+		get fully-qualified variable name in unique instance namespace
+	<cloned> src
 
 
 
+======================
+-1.x.110.4- ::oo::Slot
+======================
+Type of slot for each class.
 
-
-
-
-
-
+-1.x.110.5- copy
 
 
 ======
