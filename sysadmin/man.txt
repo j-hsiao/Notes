@@ -1,15 +1,18 @@
 contents
 -0- general
 -1- general usage
-	-1.1- options
-	-1.2- controls
-		-1.2.1- movement
-		-1.2.2- searching
+-1.1- options
+-1.2- controls
+-1.2.1- movement
+-1.2.2- searching
 -2- Finding topics
+-3- contents
 
 ------------------------------
 -0- general
 ------------------------------
+https://tldp.org/HOWTO/Man-Page/index.html
+
 `man` is used to search/display manual references.
 Man is broken up into sections:
 
@@ -22,98 +25,123 @@ Man is broken up into sections:
 	7   Miscellaneous (including macro packages and conventions), e.g. man(7), groff(7), man-pages(7)
 	8   System administration commands (usually only for root)
 	9   Kernel routines [Non standard]
+	n   (Deprecated) New documentation, that may be moved to a more appropriate section.
+	o   (Deprecated) Old documentation, that may be kept for a grace period.
+	l   (Deprecated) Local documentation referring to this particular system.
 
 These are usually stored at /usr/share/man/man*
 
-------------------------------
+Filenames should follow the format [language]/man[sectioncharacter]/[topic].[sectioncharacter][extra]
+sectioncharacter is the corresponding to the section listed above
+extra is optional and not necessarily supported, usually a program name
+ex:
+	"wish.1tk" for wish entry in man section 1 for the tk program.
+	"xterm.1x" for xterm entry in man section 1 for the X program.
+
+Looking in /usr/share/man, there are language dirs.
+setting LC_MESSAGES or LANG, etc should change the language that man searches for
+but I never got it to work.
+
+Basic `man` doesn't seem to be able to differentiate between these though.
+
+Paths to man pages are listed in MANPATH env var same format as PATH env var.
+
+
+=================
 -1- general usage
-	man thing
-	man <section> thing
+=================
+man thing
+man <section> thing
 
-		Usually, references will say something like:
-			"see printf(7)"
+	Usually, references will say something like:
+		"see printf(7)"
 
-			to see that, on commandline:
-				man 7 printf
+		to see that, on commandline:
+			man 7 printf
 
-		man might also support alternative searches like:
-			man 'thing(section)'
-			man thing section
+	man might also support alternative searches like:
+		man 'thing(section)'
+		man thing section
 
-	------------------------------
-	-1.1- options
-	------------------------------
-		-N[Return]: display line numbers
+=============
+-1.1- options
+=============
+	-N[Return]: display line numbers
 
-	------------------------------
-	-1.2- controls
-	------------------------------
-	Man seems to have controls similar to less (or maybe directly uses less?)
-	opening man and pressing h (help) seems to be identical to less --help
+==============
+-1.2- controls
+==============
+Man seems to have controls similar to less (or maybe directly uses less?)
+opening man and pressing h (help) seems to be identical to less --help
 
-	------------------------------
-	notation
-	------------------------------
-		-           sequence of keys: esc-) means first press escape, then
-								press )
-		^key        control + key at same time
-
-
-	h     open help screen
-	q     quit
-		------------------------------
-		-1.2.1- movement
-		------------------------------
-		up/down
-			ey    forward/backward one line
-			du    forward/backward half page
-			fb    forward/backward one page
-			Prefix any movements to go forward/backward by N lines
-			2f = go forward 2 lines
-
-			gG    to beginning/end
-
-			tT    to next/prev tag
-
-			([{   find closing corresponding item
-
-			}])   find opening corresponding item
+--------
+notation
+--------
+	-           sequence of keys: esc-) means first press escape, then
+							press )
+	^key        control + key at same time
 
 
-		left/right
-			esc-)     right halfscreen
-			esc-(     left halfscreen
+h     open help screen
+q     quit
+================
+-1.2.1- movement
+================
+up/down
+	ey    forward/backward one line
+	du    forward/backward half page
+	fb    forward/backward one page
+	Prefix any movements to go forward/backward by N lines
+	2f = go forward 2 lines
 
-			esc-}     last col on right
-			esc-{     first col on left
+	gG    to beginning/end
 
-			prefix with number to move N columns
+	tT    to next/prev tag
 
-		------------------------------
-		-1.2.2- searching
-		------------------------------
-		/?      search forward/backward (regex-like)
-		        !pattern    non-matching pattern
-		        ^R          raw (no regex)
-		        ^K          highlight but don't move
-		&       filter lines with pattern (like output of grep)
-		        further search/filter will only act on the already filtered
-		        lines.  Use a & with no pattern to get back to original.
-		n       next match
-		N       prev match
+	([{   find closing corresponding item
 
-		------------------------------
-		-1.2.3- marks
-		------------------------------
-		m<key>      create a mark at top line named by <key>
-		M<key>      create a mark at bottom line named by <key>
-		'<key>      jump to <key> mark
+	}])   find opening corresponding item
 
-------------------------------
+
+left/right
+	esc-)     right halfscreen
+	esc-(     left halfscreen
+
+	esc-}     last col on right
+	esc-{     first col on left
+
+	prefix with number to move N columns
+
+=================
+-1.2.2- searching
+=================
+/?      search forward/backward (regex-like)
+        !pattern    non-matching pattern
+        ^R          raw (no regex)
+        ^K          highlight but don't move
+&       filter lines with pattern (like output of grep)
+        further search/filter will only act on the already filtered
+        lines.  Use a & with no pattern to get back to original.
+n       next match
+N       prev match
+
+=============
+-1.2.3- marks
+=============
+m<key>      create a mark at top line named by <key>
+M<key>      create a mark at bottom line named by <key>
+'<key>      jump to <key> mark
+
+==================
 -2- Finding topics
-------------------------------
+==================
 Apropos is used for search man
 (can also do man -k)
 This searches sections and descriptions for the corresponding regex.
 
 To list everything, man -k '.*'
+
+============
+-3- contents
+============
+TODO
