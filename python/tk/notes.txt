@@ -21,6 +21,7 @@ Contents
 -1.8.2- filesystems
 -1.9- subprocesses
 -1.10- objects
+-1.11- events
 -1.x- reference
 -1.x.1- after
 -1.x.2- append
@@ -237,6 +238,57 @@ It can also take a script as argument similar to bash.
 
 The Tcl version is held in variable 'tcl_version'
 
+------------
+optimization
+------------
+Everything in tcl is a string.  However, the interpreter saves internal
+structures to improve execution speed.  Generally, try to maintain the
+type of a variable.  Example, for lists, dicts etc, try not to use
+string operations on them.  The result might become a string-type and
+then it must be re-parsed which can be time consuming.
+
+Example: lists
+```
+set x 0
+set y ""
+while {$x < 1024*1024} {
+	lappend y $x
+	incr x
+}
+
+set z [format %s $y]
+
+puts [string compare $y $z]
+
+# z is a string but y is a list
+
+puts [time {set result [lindex $y 0] }]
+puts [time {set result [lindex $z 0] }]
+
+puts [time {set result [lindex $y end] }]
+puts [time {set result [lindex $z end] }]
+
+set catted [concat $y $y]
+puts [time {set result [llength $catted] }]
+
+set catted "$y $y"
+puts [time {set result [llength $catted] }]
+```
+result:
+17 microseconds per iteration
+71416 microseconds per iteration
+16 microseconds per iteration
+3 microseconds per iteration
+13 microseconds per iteration
+129788 microseconds per iteration
+
+The initial index into z is slow even if the accessed index is 0 because
+z has to be parsed from string.  Afterwards, the accesses are the same
+because both have been parsed as lists.  Likewise, concat seems to detect
+that both arguments are lists and the result is still a list. Thus accessing
+its length is fast.  However, expansion inside quotes converts the result to a string.
+As a result it needs to be re-parsed and is thus much slower.
+
 ============
 -1.1- syntax
 ============
@@ -246,10 +298,28 @@ https://wiki.tcl-lang.org/page/Tcl+Tutorial+Lesson+0
 -----------
 Terminology
 -----------
-word: sequence of non-space characters
+word: Sequence of characters separated by unescaped whitespace
 command: words separated by spaces.  The first word is the
          name of the command, the remaining are arguments.
 script: commands separated by newline or semicolon
+
+----------
+Evaluation
+----------
+Evaluation has 2 steps: word-splitting+substitutions
+command resolution + call
+
+----------------
+Forced Splitting
+----------------
+{*}word
+	Prepend {*} to parse the word in 2 steps:
+	1. substitute etc as usual
+	2. Interpret the result as a list ?split by whitespace? and insert into the command at that location.
+
+example:
+	{*}{b [c]}        ->  b {[c]}
+	{*}{$e f {g h}}   -> {$e} f {g h}
 
 --------
 Commands
@@ -273,13 +343,24 @@ on a new line.
 --------------------
 variable dereference
 --------------------
-$foo
-	Dereference a variable "variable substitution"
-${vname}
+$varname
+$arrayname(key)
+${varname}
+${arrayname(key)}
+
+	Dereference/expand a variable or array index.
+
+	Without the {}, only [[:alnum:]_:] are parsed as the variable name.
+	With {}, anything except the } can be part of the variable name.
+
 	This works too, and allows using different strings
 	(not just alpha-num} as the variable name.)
 	NOTE: in this syntax, the very first } will close the
 	variable name, even if there are other { in the name
+
+NOTE:
+	Variable dereferences are treated as a single argument regardless of
+	internal whitespace.  To be treated as separate arguments, use `eval`
 
 --------------------
 command substitution
@@ -314,7 +395,7 @@ A workaround could be using expr with {{}} to create a raw literal string.
 	-------------
 	double quotes
 	-------------
-	Expansions are allowed inside inside double quotes:
+	Expansions ARE ALLOWED inside inside double quotes:
 	variable expansion
 	command substitution
 	backslash escapes:
@@ -328,10 +409,13 @@ A workaround could be using expr with {{}} to create a raw literal string.
 		\t  tab
 		\v  vertical tab
 		\\  backslash
-		\\n line continuation (ending a line with a backslash)
 		\0dd    octal
-		\uHHHH  unicode
 		\xHH    hex
+		\uHHHH  unicode
+		\uHHHHHHHH  unicode
+
+		\<newline><whitespace> line continuation (ending a line with a backslash)
+			replaced with a single space
 
 	------------------
 	curly brace quotes
@@ -751,6 +835,14 @@ subprocess io
 ==============
 -1.10- objects
 ==============
+`::oo::object` is the root class of all objects, including classes.
+
+Classes are instances of the `::oo::class` class and are objects themselves.
+methods/variables can be bound to objects or classes.
+Every object has its own "instance namespace"
+The `my` command is a command auto-generated within that namespace and can be used
+to access non-exported methods.
+
 -1.x.61- my
 -1.x.63- next
 -1.x.64- nextto
@@ -790,6 +882,28 @@ $myinstance methodname args...
 Inside a method, use my
 to call a method of current object.
 
+=============
+-1.11- events
+=============
+Tcl can be event-driven.  When not, use vwait or update to manually step through the loop.
+
+Events can be timed or idle.
+All idle tasks go into its own queue.
+The event loop checks if any events are ready.
+If any do them.
+Else, do any idle tasks.
+Otherwise, sleep to next event.
+
+NOTE:
+	idle tasks should not reschedule self as idle.
+	Afterall, while draining the idle tasks queue, it puts itself back on the queue.
+	As a result, the event loop will be stuck draining the queue that is never empty.
+	Instead use a 0 timeout.  If it must be idle, then use something like
+	after 0 {after idle task}.  This way the idle tasks can become empty and then
+	the task will be rescheduled as an idle task afterwards.
+
+
+
 ===============
 -1.x- reference
 ===============
@@ -812,21 +926,19 @@ Some other noteworthy commands:
 =============
 after tm
 	sleep for tm msecs, <0 treated as 0
-after tm script
-	do script after tm msecs
+after tm script...
+	do script (joined like concat) after tm msecs
 	0 = immediately next
+	However, recommend quoting
 	return an id
-after cancel id
-	cancel a scheduled after script.
+after cancel id|(script...)
+	cancel a scheduled after script with its id or script value.
 	If already run, does nothing.
 after idle script
 	run next time event loop is enterred.
-after info
-	All existing ids
-after info id
-	id must refer to an existing scheduled after.
-	"Must not have triggered yet or been cancelled."
-	Return a list of {script [idle|timer]}
+after info [id]
+	Return existing ids if none provided.
+	Otherwise, return a list of {script [idle|timer]}
 
 ==============
 -1.x.2- append
@@ -2234,6 +2346,9 @@ tell fid
 =============
 -1.x.92- time
 =============
+time script [count]
+Return a string X microseconds per iteration
+
 =================
 -1.x.93- timerate
 =================
