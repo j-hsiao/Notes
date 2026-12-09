@@ -14,8 +14,6 @@ Contents
 -1.5- branching
 -1.6- packages
 -1.7- error handling
--1.7.1- try
--1.7.2- bgerror
 -1.8- io
 -1.8.1- channels
 -1.8.2- filesystems
@@ -772,6 +770,7 @@ Errors are handled via commands:
 		an error handler per interpreter (discouraged in libraries, handlers may clash.)
 	-1.x.8- catch
 		catch {script} retvarresult retvaropts
+	-1.x.20- error
 	-1.x.97- try
 		try {script} {handlers}... [finally {...}]
 
@@ -1282,6 +1281,14 @@ eof fid
 ==============
 -1.x.20- error
 ==============
+error <message> [info] [code]
+
+Throw an error.  message will be stored in the first variable of a try block.
+info: initializes -errorinfo.  At each stack, info is added to the -errorinfo
+      error dict key.
+code: stored as -errorcode, should be a "machine-readable error description"
+
+
 =============
 -1.x.21- eval
 =============
@@ -2183,12 +2190,8 @@ return will also interrupt a file being sourced
 
 _____
 -code
-	ok | 0
-	error | 1
-	return | 2
-	break | 3
-	continue | 4
-
+	[ok|error|return|break|continue] (corresponding to int 0-4)
+	int
 NOTE:
 	return does not exactly behave as break/continue/error, etc
 	while {1==1} {break} -> breaks the while as normal
@@ -2200,10 +2203,12 @@ NOTE:
 _______
 options
 	-errorcode errorlist
+		list of info, defaults to {None}
 	-errorinfo stacktraceinfo
 	-errorstack stacklist
 	-level level
-	-options dict
+		stack level of the return. Default is 1 (to caller), 2 = caller's caller, etc...
+	-options dict, extra option value pairs
 =============
 -1.x.78- safe
 =============
@@ -2366,52 +2371,88 @@ Return a string X microseconds per iteration
 ============
 try {body} {handler}? ?finally {script}?
 
+Execute body and handlers on corresponding condition.
+Run at most 1 handler (the first match).
+`on error` is the same as `trap {}` (`trap` is just a more detailed `on error`)
+If any handler errors out, the original error dict will be placed into -during in the new
+      error dict.
+
+--------
 handlers
 --------
-on code varlist script
-	code:
-		[int|ok|error|return|break|continue]
-		(ok-continue are 0-4)
-	varlist
+on [code] [varlist] [script]
 
-trap pattern varlist script
-	If error and prefix of -errorcode matches pattern.
-	error codes are lists {type data...}
-	ARITH code msg
-		codes:
-			DIVZERO
-			DOMAIN
-			IOVERFLOW
-			OVERFLOW
-			UNKNOWN
-	CHILDKILLED pid signame msg
-		child killed by a signal
-	CHILDSTATUS pid code
-		child exited non-zero
-	CHILDSUSP pid signame msg
-		child suspended by a signal
-	NONE
-	POSIX ename msg
-		ename: a posix error such as ENOENT
-	TCL ...
-		some internal tcl error
+	OR
 
-varlist:
-	[message_varname [options_varname]]
-	store the corresponding values into the provided variables if present and valid variable names.
+trap [pattern] [varlist] [script]
 
-examples:
-	try {
-		...
-	} trap {POSIX EISDIR} {} {
-		...
-	} trap {POSIX ENOENT} {} {
-		...
-	} on error {} {
-		...
-	} finally {
-		...
-	}
+-------
+varlist
+-------
+[message_varname [options_varname]]
+store the corresponding values into the provided variables if present and valid variable names.
+Example options_varname value:
+	-errorcode {TCL LOOKUP COMMAND notexist} -code 1 -level 0 -errorstack {
+	INNER {invokeStk1 notexist}} -errorinfo {invalid command name "notexist"
+	    while executing
+	"notexist"
+	    ("try" body line 2)} -errorline 2
+------
+script
+------
+The script to execute to handle the error. If -, same as fall-through
+
+----
+code
+----
+[ok|error|return|break|continue] (corresponding to int 0-4)
+int
+
+
+-------
+pattern
+-------
+[pattern] is compared to the -errorcode of the error.
+[pattern] is compared literally word by word for as
+many words are in [pattern].
+If it matches, then run the handler script.
+error codes are lists {type data...}
+* ARITH code msg
+	codes:
+		DIVZERO
+		DOMAIN
+		IOVERFLOW
+		OVERFLOW
+		UNKNOWN
+* CHILDKILLED pid signame msg
+	child killed by a signal
+* CHILDSTATUS pid code
+	child exited non-zero
+* CHILDSUSP pid signame msg
+	child suspended by a signal
+* NONE
+* POSIX ename msg
+	ename: a posix error such as ENOENT
+* TCL ...
+	some internal tcl error
+	example:
+		-errorcode {TCL LOOKUP COMMAND name}
+
+
+--------
+examples
+--------
+try {
+	...
+} trap {POSIX EISDIR} {} {
+	...
+} trap {POSIX ENOENT} {} {
+	...
+} on error {} {
+	...
+} finally {
+	...
+}
 ================
 -1.x.98- unknown
 ================
