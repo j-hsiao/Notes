@@ -1,13 +1,10 @@
 #!/bin/bash
 
-
 cat() {
 	# Wrap cat to prevent catting large files.
 	local args=()
-	local files=()
 	local limit=$((LINES*COLUMNS*10))
-	while (($#))
-	do
+	while (($#)); do
 		case "${1}" in
 			-h|--help)
 				msg='usage: cat [flags...] [files...]
@@ -44,12 +41,10 @@ cat() {
 					return 1
 				fi
 				;;
-			-*) args+=("${1}");;
-			*) files+=("${1}"); args+=("${1}");;
+			*) args+=("${1}");;
 		esac
 		shift
 	done
-
 	# not outputting to terminal
 	# or input from terminal (no huge data), cat as normal
 	if [[ ( ! -t 1 ) || ("${#args[@]}" -eq 0 && -t 0 ) || "${limit}" -le 0 ]]
@@ -57,48 +52,46 @@ cat() {
 		command cat "${args[@]}"
 		return
 	fi
-	if ((${#files[@]} == 0))
+
+	local convert revert ratio
+	if hash base64 &>/dev/null; then
+		convert=(base64)
+		revert=(base64 -d)
+		ratio=(3 4)
+	elif hash xxd &>/dev/null; then
+		convert=(xxd -p)
+		revert=(xxd -r -p)
+		ratio=(1 2)
+	elif local pyexe= candidate
+		for candidate in py python{,3,2}
+		do
+			if hash "${candidate}" &>/dev/null
+			then
+				pyexe="${candidate}"
+				break
+			fi
+		done
+		[[ -n "${pyexe}" ]]
 	then
-		local buf
-		# bash strings cannot contain null bytes
-		if hash xxd &>/dev/null
-		then
-			buf=$(xxd -p < <(head -c "${limit}"))
-			if (("${#buf}"*3 < limit*4 ))
-			then
-				echo -n "${buf}" | xxd -r -p
-				command cat
-			else
-				{ echo -n "${buf}"; command cat; } | less
-			fi
-		else
-			# no other choice?
-			echo "Warning, no xxd, reading raw bytes into bash string (will lose data after nullbyte)" >&2
-			read -N "${limit}" -r buf
-			if (("${#buf}" < limit))
-			then
-				echo -n "${buf}"
-				command cat
-			else
-				{ echo -n "${buf}"; command cat; } | less
-			fi
-		fi
+		convert=("${pyexe}" -m base64)
+		revert=("${pyexe}" -m base64 -d)
+		ratio=(3 4)
 	else
-		if hash file &>/dev/null
-		then
-			if file --mime "${files[@]}" | grep -v '/x-empty' | grep 'charset=binary' &>/dev/null
-			then
-				command cat "${files[@]}" | less
-				return
-			fi
-		fi
-		local tot
-		tot=$(du -bc "${files[@]}" | tail -n 1)
-		if (("${tot%%[[:blank:]]*}" < limit))
-		then
-			command cat "${args[@]}"
-		else
-			command cat "${args[@]}" | less
-		fi
+		command cat "${args[@]}"
+		return
 	fi
+	command cat "${args[@]}" | {
+		local buf=$(head -c "${limit}" | "${convert[@]}")
+		if (("${#buf}"*ratio[0] < limit*ratio[1]))
+		then
+			printf '%s' "${buf}" | "${revert[@]}"
+			command cat
+		else
+			{
+				printf '%s' "${buf}" | "${revert[@]}"
+				command cat
+			} | less
+		fi
+	}
+	return
 }
