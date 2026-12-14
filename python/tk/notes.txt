@@ -2333,11 +2333,45 @@ string trimright str ?trimChars?
 ==============
 -1.x.87- subst
 ==============
+subst [-no[backslashes|commands|variables]] arg
+
+Perform backslash, variable, and command substitutions on string
+returning the result.  This is useful when part of a script
+requires evaluation but others do not.
+
+The -no* options turn off the corresponding substitutions.
+
+Note: {} remains.
+
 ===============
 -1.x.88- switch
 ===============
-switch str pat1 body1 pat2 body2 ...
-no fallthrough
+switch str [options] pat1 body1 pat2 body2 ...
+switch str [options] {pat1 body1 pat2 body2 ...}
+
+-------
+options
+-------
+-exact (default)
+-glob (glob style, like `string match`)
+-regexp
+-nocase
+-matchvar <varname>
+	Store regexp matches to this variable
+-indexvar <varname>
+	indices of matching substrings
+--
+	end of options, remaining args are all pattern/body
+
+pat: pattern | default
+	if last is "default", then match everything
+body:
+	script to run if pattern matches.
+	Use a single `-` to indicate fallthrough
+
+
+
+
 =================
 -1.x.89- tailcall
 =================
@@ -2363,6 +2397,54 @@ Return a string X microseconds per iteration
 ==============
 -1.x.95- trace
 ==============
+trace subcommand args...
+Manage callbacks on certain conditions with certain arguments.
+
+----------------------------------------
+trace add command|execution|variable ...
+----------------------------------------
+____________________________________
+trace add command <name> <ops> <cmd>
+Run `<cmd> oldname newname op`  when command `name` changes
+name: name of the command to trace.
+ops: rename|delete
+cmd: command to run.
+
+newname is empty string if deleting
+
+______________________________________
+trace add execution <name> <ops> <cmd>
+ops: list of enter|leave|enterstep|leavestep
+	enter/leave: before/after <name>
+	enterstep/leavestep: before/after every command in the proc `name`
+	if `name` is not a proc, error
+
+Arguments depend on the activating op.
+	enter*: <cmd> command-string op
+	leave*: <cmd> command-string code result op
+
+_______________________________________________
+trace add variable <name> <ops> <cmd>
+
+Run `<cmd> name index op`
+name: name of variable. Can be "arrayname(index)".
+	If an array, then any element can activate the trace.
+	Non-existent variable will be created without value.
+ops: array|read|write|unset
+	array: via the `array *` commands
+
+---------------------------------------------------
+trace remove <type> <name> <oplist> <commandprefix>
+---------------------------------------------------
+type: command|execution|variable
+
+------------------------
+trace info <type> <name>
+------------------------
+type: command|execution|variable
+Return a list of {oplist commandprefix}
+
+
 ==================
 -1.x.96- transchan
 ==================
@@ -2470,11 +2552,15 @@ try {
 =================
 uplevel ?level? arg ?arg...?
 	Execute a command in a different stack frame.
+	("up the procedure calling stack")
 	The args are concatenated into a command, prefer to use {}
 
 	level:
 		int     N levels above current
 		#int    Nth level (absolute) (#0 = global)
+
+NOTE: constructors and methods do not seem to be part of the callstack?
+
 ===============
 -1.x.103- upvar
 ===============
