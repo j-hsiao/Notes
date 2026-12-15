@@ -476,6 +476,8 @@ Namespaces are specified with :: similar to in c++.
 Namespaces follow syntax ::ns1::ns2::ns3
 	Namespaces are relative to the current namespace (unless absolute ie, starting with ::)
 
+procs are called within the namespace they were defined in.
+
 
 Use the `namespace eval` command to create a new namespace.  This is
 required before the namespace can be used, even if the body is empty.
@@ -841,6 +843,34 @@ methods/variables can be bound to objects or classes.
 Every object has its own "instance namespace"
 The `my` command is a command auto-generated within that namespace and can be used
 to access non-exported methods.
+
+-------
+cleanup
+-------
+Objects do not have automatic cleanup.  They must all be manually cleaned up.
+https://wiki.tcl-lang.org/page/object+with+scope
+Has a recommendation of using a mixin to have auto-scope.  However, I think
+it might be better to have a standalone function.
+
+My solution:
+
+proc with {vval {vname {}}} {
+	if {![string length $vname]} {
+		set vname [regsub -all {:} "[info object class $vval]$vval" {_}]
+	}
+	uplevel 1 "set {$vname} {$vval}; trace add variable {$vname} unset {try {$vval destroy} on error {e} {puts \$e}; #}"
+}
+
+Usage:
+	proc ... {
+		with [cls new args...] optionalvariable
+		$optionalvariable ...
+	}
+	on proc exit, variable gets unset so the object is auto-destroyed.
+benefits:
+	1. single-line for auto-cleanup
+	2. User can choose when to autocleanup or not.
+
 
 -1.x.61- my
 -1.x.63- next
@@ -2172,11 +2202,35 @@ regexp ?switches? exp str ?matchvar? ?submatch...?
 ===============
 -1.x.75- regsub
 ===============
-regsub ?switches? exp string replacement outvar
-	replace matches of exp in string with replacement
-	store result in outvar
+regsub [opts] <exp> <string> <replacement> [outvar]
+	replace <exp> in string with <replacement>
+	if outvar is given, store result to outvar.  Otherwise, return result.
 
 	^$.*+[^](), no need for escapes for regexp meaning.
+
+----
+opts
+----
+-all
+	replace all occurrences, else only first
+-expanded
+	use expanded regex syntax
+-line
+	newline-sensitive matching
+-linestop
+	[^ and . do not match newline
+-lineanchor
+	^ and $ match to newlines
+-nocase
+	ignore case
+-start index
+	start match/replacement at index.
+--
+	end options
+
+
+
+
 ===============
 -1.x.76- rename
 ===============
@@ -2403,6 +2457,9 @@ Manage callbacks on certain conditions with certain arguments.
 ----------------------------------------
 trace add command|execution|variable ...
 ----------------------------------------
+Traces are invoked in the same context as the code that invoked the traced operation.
+Ex. if tracing unset, then the trace is invoked in the same context where the variable
+goes out of scope. (or is unset...)
 ____________________________________
 trace add command <name> <ops> <cmd>
 Run `<cmd> oldname newname op`  when command `name` changes
@@ -2607,6 +2664,15 @@ while {cond} {body}
 ==============
 -1.x.110- ::oo
 ==============
+Objects in tcl have constructor and destructor.  However, tcl does NOT have
+automatic garbage collections nor scopes.  As a result, unless every object is
+explicitly destroyed, they will accumulate in memory (memory leak).
+
+Variables will go out of scope at the end of a proc so tying an object lifetime
+to an object and trace unset, then at the end of a scope when the variable
+goes out of scope, the object would be destroyed as well.
+
+
 =======================
 -1.x.110.1- ::oo::class
 =======================
@@ -2676,6 +2742,14 @@ superclass [-slotOperation] name...
 	default replace
 mixin [-slotOperation] classname ...
 	modify list of slotted mixin classes (default replace)
+
+NOTE 1
+	(both require next to be called...)
+	mixin methods, constructors, destructors are called BEFORE the created class
+	superclass methods, constructors, destructors are called AFTER the created class
+NOTE 2
+	object does not have a callable constructor/destructor
+	so the top-most class in hierarchy must NOT call next.
 
 ========================
 -1.x.110.3- ::oo::object
