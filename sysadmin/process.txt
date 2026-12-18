@@ -1,0 +1,162 @@
+-0- general
+-1- /proc
+-2- daemon
+
+===========
+-0- general
+===========
+Processes are programs that run with some id: the pid.
+Processes are usually part of a group (gid)
+
+There is usually a /proc pseudo filesystem
+	`man procfs`
+	`man 5 proc`
+
+=============
+-0.1- cgroups
+=============
+man 7 cgroups
+
+cgroups are control groups; groups of processes sharing same imposed limitations.
+things like limiting cpu, memory, etc
+
+
+=========
+-1- /proc
+=========
+The /proc filesystem has info of all running processes
+proc can be mounted with options:
+	hidepid=X
+		0: all available
+		1: users can only access own pid contents but dirs still visible
+		2: users can noly see own pids
+	gid=gid
+		Users part of group gid are allowed to access proc info.
+
+magic links:
+	/proc/self: own /proc/pid dir
+	/proc/thread-self: own /proc/pid/task/threadid dir
+
+NOTE: in bash, access is usually done by a subproc, like ls or readlink.
+When those access one of these links, then they will see their own proc dir
+and not bash's proc dir.
+
+=================
+-1.1- /proc/[pid]
+=================
+various process info
+Usually ownd by process user/group ids.
+May be root:root if:
+	root
+	"dumpable" != 1 (prctl PR_SET_DUMPABLE)
+
+attr/
+	security info
+	current|exec|fscreate|keycreate|prev|socketcreate
+autogroup
+auxv
+cgroup
+clear_refs
+	Write 1 2 or 3 to this file to reset for some ?memory pages?
+cmdline
+	commandline, null-delimited
+comm
+	command (first item in cmdline)
+coredump_filter
+cpuset
+cwd
+	symlink to cwd
+environ
+	initial environment (null-delimited per line)
+exe
+	symlink to comm
+fd/
+	symlink to corresponding fileno opened by the proc
+fdinfo/
+	info about each fd
+	possible values
+		pos: X (value returned by tell?)
+		flags: octal access mode
+		mnt_id: ...
+		eventfd-count
+		sigmask
+		wd
+		ino: ...
+		sdev
+		mask
+		flags
+		event-flags
+		mflags
+		mask
+		ignored_mask
+		clockid
+		ticks
+		settime
+		it_value
+		it_interval
+gid_map
+io
+	io stats:
+		rchar
+		wchar
+		syscr
+		syscw
+		read_bytes
+		write_bytes
+		cancelled_write_bytes
+limits
+map_files/
+	mmapped files
+maps
+	mmap region info
+mem
+mountinfo
+mounts
+mountstats
+net
+ns/
+numa_maps
+oom_adj
+oom_score
+oom_score_adj
+pagemap
+personality
+root
+setgroups
+smaps
+stack
+stat
+statm
+status
+sysall
+task/[tid]/
+	comm: comm for the thread
+	children
+timers
+timerslack_ns
+uuid_map
+gid_map
+wchan
+
+
+=================
+-1.2- /proc/[tid]
+=================
+	thread info (not available with getdents, so invisible to ls)
+	Same as /proc/[pid]/task/*
+/proc/[a-z]*
+	other sys-wide info
+
+==========
+-2- daemon
+==========
+Generally, a daemon is a background process that restarts if error.
+
+setsid
+	Set the session id.  Does not do any redirections. No controlling terminal
+
+nohup:
+	Ignore SIGHUP.  Redirects io.
+
+disown
+	Remove jobs
