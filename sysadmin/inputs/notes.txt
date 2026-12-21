@@ -1,31 +1,59 @@
-Keyboard
-
--1- general
+-0- general
+-1- udev
 	-1.1- udev rules
 		-1.1.1- action
 		-1.1.2- attrs
 		-1.1.3- env
--2- udevadm
-	-2.1- info
-		-2.1.1-prefixes
-	-2.2- trigger
-	-2.3- settle
-	-2.4- control
-	-2.5- monitor
-	-2.6- test
-	-2.7- test-builtin
-	-2.8- verify
-	-2.9- cat
-	-2.10- wait
-	-2.11- lock
--3- hardware database
-	-3.1- event devices
--x- remapping
+	-1.2- udevadm
+		-1.2.1- info
+			-1.2.1.1-prefixes
+		-1.2.2- trigger
+		-1.2.3- settle
+		-1.2.4- control
+		-1.2.5- monitor
+		-1.2.6- test
+		-1.2.7- test-builtin
+		-1.2.8- verify
+		-1.2.9- cat
+		-1.2.10- wait
+		-1.2.11- lock
+	-1.3- hardware database
+		-1.3.1- event devices
+	-1.x- remapping
+-2- input
+-3- uinput
+-3.1- includes
+-3.2- device setup
+-3.3- create events
+-4- evdev
+
+===========
+-0- general
+===========
+evdev: wrapper library over uinput
+uinput: kernel module for creating/?handling? events.
+udev: tool(s) for device detection/removal and hooks. Handle /dev/dev*
+libinput: "userspace" library for manipulating /dev/event*
+
+https://github.com/jadahl/libinput
+
+-------
+headers
+-------
+evdev
+/usr/include/linux/input-event-codes.h
+/usr/include/linux/input.h
+
+uinput
+/usr/include/linux/uinput.h
+
+input
+/usr/include/libinput.h
 
 
-=============
--1- general
-=============
+========
+-1- udev
+========
 udev detects events from peripherals and hot-plugging.
 Devices are generally located at /dev/input*
 
@@ -118,11 +146,11 @@ common tags:
 
 
 ===========
--2- udevadm
+-1.2- udevadm
 ===========
 
 ==========
--2.1- info
+-1.2.1- info
 ==========
 
 -------
@@ -191,7 +219,7 @@ options
 --no-pager
 
 ===============
--2.1.1-prefixes
+-1.2.1.1-prefixes
 ===============
 Displayed properties might have prefixes:
 
@@ -212,17 +240,17 @@ V: attached driver
 E: device property
 
 =============
--2.2- trigger
+-1.2.2- trigger
 =============
 request events from kernel
 
 ============
--2.3- settle
+-1.2.3- settle
 ============
 watch udev event queue until all events handled
 
 =============
--2.4- control
+-1.2.4- control
 =============
 modify internal state of running udev daemon
 
@@ -230,32 +258,32 @@ modify internal state of running udev daemon
 	reload the rules
 
 =============
--2.5- monitor
+-1.2.5- monitor
 =============
 listen for events
 
 ==========
--2.6- test
+-1.2.6- test
 ==========
 simulate a udev event
 
 ==================
--2.7- test-builtin
+-1.2.7- test-builtin
 ==================
 run built-in command with debug output
 
 ============
--2.8- verify
+-1.2.8- verify
 ============
 verify udev rules syntax and logic/meaning
 
 =========
--2.9- cat
+-1.2.9- cat
 =========
 show udev rules files or udev.conf
 
 ===========
--2.10- wait
+-1.2.10- wait
 ===========
 wait for devices/symlinks to be created/initialized.
 -t|--timeout secs
@@ -269,7 +297,7 @@ wait for devices/symlinks to be created/initialized.
 	also wait for all queued events to be processed.
 
 ===========
--2.11- lock
+-1.2.11- lock
 ===========
 udevadm lock [options...] command...
 Run command with a lock on given devices
@@ -277,7 +305,7 @@ Run command with a lock on given devices
 -t|--timeout secs
 
 =====================
--3- hardware database
+-1.3- hardware database
 =====================
 Hardware database contains lists of device properties per device.
 Properties are assigned via "modalias" patterns.
@@ -289,7 +317,7 @@ hardware database properties are sourced from *.hwdb files.
 /etc/udev/hwdb.d/
 
 ===================
--3.1- event devices
+-1.3.1- event devices
 ===================
 usually keyboards, mice, game controllers, etc
 
@@ -399,6 +427,294 @@ unkonwn = "NoSymbol" key
 systemd-hwdb update
 
 =============
--x- remapping
+-1.x- remapping
 =============
 https://github.com/Alekamerlin/keyboard-remap-guide
+
+=========
+-2- input
+=========
+uinput requires a "context"
+This is can be auto-handled by udev or manually.
+The context is represented by struct pointer obtained via library function calls.
+(`libinput_get_fd()` to get a epollable file descriptor)
+
+Whenever there is data available on the file descriptor, user must
+call `libinput_dispatch()` usually followed by `libinput_get_event()`
+lib input handles timing-sensitive events (ex. double-click) so must
+call as soon as data is available.
+
+Devices are grouped into "seats".  Button states (pressed/released) are per
+seat.
+
+A "seat" seems to represent a ?physical device?.  A single physical device
+?might be represented as separate devices?
+NOTE: ex, home keyboard, there's a "normal" keyboard and then a "special" keyboard
+?with extra functionality?
+
+Each device has a specific type that defines its "capabilities" and which events
+they can generate.
+
+* keyboard
+* pointer
+* touch
+* gesture
+* tablet
+* tablet pad
+* switch
+
+```
+static int open_restricted(const char *path, int flags, void *user_data)
+{
+	int fd = open(path, flags);
+	return fd < 0 ? -errno : fd;
+}
+
+static void close_restricted(int fd, void *user_data)
+{
+	close(fd);
+}
+
+const static struct libinput_interface interface = {
+	.open_restricted = open_restricted,
+	.close_restricted = close_restricted,
+};
+
+
+int main(void) {
+	struct libinput *li;
+	struct libinput_event *event;
+
+	li = libinput_udev_create_context(&interface, NULL, udev);
+	libinput_udev_assign_seat(li, "seat0");
+	libinput_dispatch(li);
+
+	while ((event = libinput_get_event(li)) != NULL) {
+		// handle the event here
+		libinput_event_destroy(event);
+		libinput_dispatch(li);
+	}
+	libinput_unref(li);
+	return 0;
+}
+```
+
+
+
+==========
+-3- uinput
+==========
+https://www.kernel.org/doc/html/v4.12/input/uinput.html
+
+File usually at /usr/include/linux/uinput.h
+
+"defines ioctls" to create, setup, destroy virtual devices.
+
+Devices need to configure their "capabilities"
+
+NOTE: example code opens as non-blocking.  If device sends events
+faster than kernel can handle, then if blocking, the writes will
+block until kernel can handle them.
+
+If in blocking mode, the UI_DEV_CREATE probably blocks until the device is created
+can probably open in blocking, create, and then set to nonblocking if desired.
+
+int succ = fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0)|O_NONBLOCK);
+
+Generally, events are grouped together and SYN_REPORT should be sent
+to indicate the end of an event group.
+
+General flow is:
+1. Open /dev/uinput
+2. Use ioctl to:
+	a. specify capabilities (which event types/event codes can be generated by this device)
+	b. specify device info (name, manufacturer, etc)
+	c. create the device.
+	d. send events (write to input_event structs to fd)
+	e. close fd when done.
+
+-------------
+absolute axes
+-------------
+UI_ABS_SETUP
+
+--------------
+force-feedback
+--------------
+FF* constants are generally related with "force-feedback effects"
+
+==============
+-3.1- includes
+==============
+#include <linux/uinput.h> // For uinput_setup, UI_SET_*
+#include <linux/input.h> // input_event, 
+#include <linux/input-event-codes.h> // EV_*, REL*, BTN_*, ...
+#include <unistd.h> // for close
+#include <fcntl.h>
+
+-------
+structs
+-------
+struct input_id {
+	__u16 bustype;
+	__u16 vendor;
+	__u16 product;
+	__u16 version;
+};
+#define UINPUT_MAX_NAME_SIZE 80
+struct uinput_setup {
+	struct input_id id;
+	char name[UINPUT_MAX_NAME_SIZE];
+	__u32 ff_effects_max;
+};
+struct input_absinfo {
+	__s32 value;
+	__s32 minimum;
+	__s32 maximum;
+	__s32 fuzz;
+	__s32 flat;
+	__s32 resolution;
+};
+struct uinput_abs_setup {
+	__u16  code; /* axis code */
+	/* __u16 filler; */
+	struct input_absinfo absinfo;
+};
+
+struct uinput_user_dev { //old, try ioctl first before using this as fallback.
+	char name[UINPUT_MAX_NAME_SIZE];
+	struct input_id id;
+	__u32 ff_effects_max;
+	__s32 absmax[ABS_CNT];
+	__s32 absmin[ABS_CNT];
+	__s32 absfuzz[ABS_CNT];
+	__s32 absflat[ABS_CNT];
+};
+
+struct input_event {
+#if (__BITS_PER_LONG != 32 || !defined(__USE_TIME_BITS64)) && !defined(__KERNEL__)
+	struct timeval time;
+#define input_event_sec time.tv_sec
+#define input_event_usec time.tv_usec
+#else
+	__kernel_ulong_t __sec;
+#if defined(__sparc__) && defined(__arch64__)
+	unsigned int __usec;
+	unsigned int __pad;
+#else
+	__kernel_ulong_t __usec;
+#endif
+#define input_event_sec  __sec
+#define input_event_usec __usec
+#endif
+	__u16 type;
+	__u16 code;
+	__s32 value;
+};
+
+---------
+constants
+---------
+_________________________
+linux/input-event-codes.h
+events:
+	EV_[SYN|KEY|REL|ABS|MSC|SW|LED|SND|REP|FF|PWR|FF_STATUS|MAX|CNT]
+
+event codes:
+	SYN: synchronization
+		SYN_[REPORT|CONFIG|MT_REPORT|DROPPED|MAX|CNT]
+	KEY: keypress/buttonpress
+		KEY_[0-9A-Z|MINUS|EQUAL|BACKSPACE|TAB...]
+		BTN_[MISC|0-9|MOUSE|LEFT|RIGHT|MIDDLE...]
+	REL: relative motion
+		REL_[X|Y|Z|RX|RY|RZ|HWHEEL|DIAL|WHEEL|MISC|RESERVED|WHEEL_HI_RES|HWHEEL_HI_RES|MAX|CNT]
+	ABS: absolute motion
+		ABS_[X|Y|Z|RX|RY|RZ|...]
+	SW: switch
+		SW_[LID|TABLET_MODE|...]
+	MSC: miscellaneous
+		MSC_[SERIAL|PULSELED|GESTURE|RAW|SCAN|TIMESTAMP|MAX|CNT]
+	LED: leds
+		LED_[NUML|CAPSL|SCROLLL|COMPOSE|KANA|SLEEP|SUSPEND|MUTE|MISC|MAIL|CHARGING|MAX|CNT]
+	REP: autorepeat
+		REP_[DELAY|PERIOD|MAX|CNT]
+	SND: sounds
+		SND_[CLICK|BELL|TONE|MAX|CNT]
+
+_______________
+linux/uinput.h:
+	UI_SET_[EV|KEY|REL|ABS|MSC|LED|SND|FF|SW|PROP]BIT
+	UI_SET_PHYS
+
+==================
+-3.2- device setup
+==================
+------------------
+Open uinput device
+------------------
+	fd = open("/dev/uinput", O_WRONLY[|O_NONBLOCK]);
+
+----------------
+Configure device
+----------------
+ioctl(fd, UI_SET_*, ...)
+
+examples: 
+	ioctl(fd, UI_SET_EVBIT, EV_KEY) // can send key events
+	ioctl(fd, UI_SET_EVBIT, EV_REL) // can send rel events
+
+	ioctl(fd, UI_SET_KEYBIT, KEY_SPACE) //can send space
+	ioctl(fd, UI_SET_RELBIT, REL_X) // can send mouse x-motion.
+
+-------------
+create device
+-------------
+Initialize a uinput_setup, fill in the members,
+and then ioctl
+	struct uinput_setup setup;
+	// fill in setup
+	ioctl(fd, UI_DEV_SETUP, &setup);
+	ioctl(fd, UI_DEV_CREATE)
+
+	NOTE:
+		switch ioctl(fd, UI_DEV_SETUP, &setup) {
+			-EINVAL:
+				try fallback
+			-ENOMEM:
+				out of memroy
+			-EFAULT:
+				some memory weirdness? "cannot be read/written"
+		}
+
+
+===================
+-3.3- create events
+===================
+write struct input_event to the fd.
+	```
+	struct input_event ie;
+	ie.attr = value...
+	write(fd, &ie, sizeof(ie));
+	```
+
+	NOTE: Events seem to use the time.tv_[u]sec directly.  However,
+	after reading the header, it seems like the intention is to access
+	the values via input_event_[u]sec
+	ie:
+		input_event x;
+		x.input_event_sec = ...
+		x.input_event_usec = ...
+	Because event is created, are the timestamp values ignored?
+	Are they only valid for reading events?
+
+Generally, after evenst are written, also send a SYN_REPORT:
+	input_event sync;
+	sync.type = EV_SYN;
+	sync.code = SYN_REPORT;
+	sync.value = 0;
+
+=========
+-4- evdev
+=========
+https://www.freedesktop.org/software/libevdev/doc/latest/
+wrapper library over uinput, "less error prone".
