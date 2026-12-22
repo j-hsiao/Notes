@@ -10,29 +10,30 @@ contents
 -0- workflow
 -1- refspec
 -2- basics
-	-2.1- reference syntax
-	-2.2- common commands
-		-2.2.1- clone
-			-2.2.1.1- bare vs mirror:
-		-2.2.2- add
-		-2.2.3- commit
-		-2.2.4- checkout
-		-2.2.5- branch
-		-2.2.6- diff
-		-2.2.7- reflog
-		-2.2.8- reset
-		-2.2.9- pull
-		-2.2.10- push
-		-2.2.11- tag
+-2.1- reference syntax
+-2.2- common commands
+-2.2.1- clone
+-2.2.1.1- bare vs mirror:
+-2.2.2- add
+-2.2.3- commit
+-2.2.4- checkout
+-2.2.5- branch
+-2.2.6- diff
+-2.2.7- reflog
+-2.2.8- reset
+-2.2.9- pull
+-2.2.10- push
+-2.2.11- tag
+-2.3- signing
 -3- rebase
 -4- history
-	-4.1- reflog
-	-4.2- log
+-4.1- reflog
+-4.2- log
 -5- alias
 -6- miscellaneous
-	-6.1- line endings
-	-6.2- gitignore
-	-6.3- ssh
+-6.1- line endings
+-6.2- gitignore
+-6.3- ssh
 -7- usage notes
 -8- authorization
 -9- config
@@ -46,10 +47,10 @@ contents
 -17- bisect
 -18- symbolic-ref
 -19- maintenance
-	-19.1- gc
-	-19.2- prune
-	-19.3- repack
-	-19.4- prune-packed
+-19.1- gc
+-19.2- prune
+-19.3- repack
+-19.4- prune-packed
 
 
 ============
@@ -359,6 +360,45 @@ flags:
 	--reverse: from older to newer
 	--ancestry-path: show only commits directly between the given commits when a range.
 
+=============
+-2.3- signing
+=============
+Git commits and tags can be signed.
+
+Signing can use a gpg key or an ssh key (2.34+)
+
+git verify-commit <commitish>
+git log --show-signature
+
+1. Enable signing (flag for one-time, config for every time):
+	commit: -S|--gpg-sign=... or config commit.gpgSign
+	tag: -s or config tag.gpgSign
+
+	NOTE: Only commit allows specifying a key on commandline.
+	If with argument, no space is allowed.  Otherwise, it
+	will be interpreted as sign with the default key/identity.
+	and the argument is treated as a stand-alone positional argument.
+
+	tag requires via git config.
+
+===========
+-2.3.1- ssh
+===========
+Signing
+	git config user.signingkey privatekey
+	git config gpg.format ssh
+
+verifying:
+	git config gpg.ssh.allowedsignersfile path
+
+	allowedsignersfile should match the allow file format for ssh-keygen verification.
+	[name,name,... option,option,... keytype key]
+	name is the user email used to make the commit.
+
+===========
+-2.3.2- gpg
+===========
+TODO
 
 ==========
 -3- rebase

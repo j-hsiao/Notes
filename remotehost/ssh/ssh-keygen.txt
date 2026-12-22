@@ -303,15 +303,15 @@ signing
 verifying
 ---------
 Create an "allowed signers" file:
-	principals options keytype b64key
+	principal,... options keytype b64key
 
-	principals: name of the signer
+	principals: comma-delimited list of signer names
 
-	options: comma-delimited list of options
+	options: optional comma-delimited list of options
 		cert-authority
 		namespaces=namespace-list
 		valid-after=YYYYMMDDHHMM[SS]
 		valid-before=YYYYMMDDHHMM[SS]
 
 ssh-keygen -Y verify -n sigspace -s f1.sig -I principal -f allowed_signers < f1
-success if verified, else falied
+success if verified, else failed
