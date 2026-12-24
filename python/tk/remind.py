@@ -217,6 +217,10 @@ def parse_time(timespec, delay=False, now=None):
         parts = (['']*(2-len(parts))) + parts
     ymd = parts[0].replace('-', '/').split('/')[:3]
     hms = parts[1].split(':')[:3]
+    pm = False
+    if 'p' in hms[-1]:
+        hms[-1] = hms[-1].split('p', 1)[0]
+        pm = True
     parsed = {}
     units = UNITS if delay else UNIT
     for grouping in [
@@ -234,7 +238,7 @@ def parse_time(timespec, delay=False, now=None):
                 break
             parsed[unit] = val
         ret = datetime.datetime(**{k: int(v) for k,v in parsed.items()})
-        if ret < now and ret.hour < 12:
+        if ret.hour < 12 and pm:
             return ret + datetime.timedelta(hours=12)
         return ret
 
