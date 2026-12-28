@@ -13,6 +13,7 @@ gitalias() {
 
 	# visual log of all commits
 	git config "${@:---local}" alias.vlog 'log --all --oneline --decorate --graph'
+	git config "${@:---local}" alias.slog 'log --all --oneline --decorate --graph --show-signature'
 
 	local fdiff='newest="$(git rev-list --all -1)"; '
 	fdiff+='readarray -t fnames < <(git diff --name-only @ "${newest}"); '
