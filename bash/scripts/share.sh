@@ -3,14 +3,21 @@
 
 share() {
 	local username="${1:-${USER}_}"
-	xhost "+si:localuser:${username}"
-	sudo machinectl shell \
-		--setenv=XDG_SESSION_TYPE=x11 \
-		--setenv=DISPLAY \
-		--setenv=MOZ_ENABLE_WAYLAND=0 \
-		--setenv=MOZ_DISABLE_WAYLAND=1 \
-		--setenv=PULSE_SERVER=tcp:127.0.0.1:4713 \
-		"${username}@"
+	if getent passwd "${username}" &>/dev/null
+	then
+		# It seems xhost always succeeds even if user does not exist...?
+		xhost "+si:localuser:${username}"
+		sudo machinectl shell \
+			--setenv=XDG_SESSION_TYPE=x11 \
+			--setenv=DISPLAY \
+			--setenv=MOZ_ENABLE_WAYLAND=0 \
+			--setenv=MOZ_DISABLE_WAYLAND=1 \
+			--setenv=PULSE_SERVER=tcp:127.0.0.1:4713 \
+			"${username}@"
+	else
+		echo "No user ${username}" >&2
+		return 1
+	fi
 }
 
 vncsub() {
