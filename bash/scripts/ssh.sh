@@ -29,9 +29,15 @@ ssh() {
 	# Want to attach to unattached session or new session if none.
 	# Existing flags only prefer rather than require unattached.
 	# Also, aiforge uses old tmux missing some flags.
-	local script='sock="${XDG_RUNTIME_DIR:-${HOME}}/.tmux/'"${USER:-unknown}-${HOSTNAME:-unkown}"'"
-	[[ -d "${sock%/*}" ]] || mkdir "${sock%/*}"
-	session="$(tmux -S "${sock}" ls | grep -v '\''(attached)'\'')"
-	[ -n "${session}" ] && tmux -S "${sock}" a -t "${session%%:*}" || tmux -S "${sock}" new'
+	local script='if hash tmux &>/dev/null
+	then
+		sock="${XDG_RUNTIME_DIR:-${HOME}}/.tmux/'"${USER:-unknown}-${HOSTNAME:-unkown}"'"
+		[[ -d "${sock%/*}" ]] || mkdir "${sock%/*}"
+		session="$(tmux -S "${sock}" ls | grep -v '\''(attached)'\'')"
+		[ -n "${session}" ] && tmux -S "${sock}" a -t "${session%%:*}" || tmux -S "${sock}" new
+	else
+		echo "WARNING: tmux not installed." >&2
+		bash -li
+	fi'
 	command ssh "${args[@]}" ${termarg} "${script}"
 }
