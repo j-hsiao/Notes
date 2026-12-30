@@ -11,6 +11,34 @@
 Cygwin provides a posix environment on window systems.  It mostly does this by
 wrapping windows apis with posix apis.
 
+Cygwin is generally accessed via the bash executable.
+It must be run with -li to set up the cygwin environment with paths etc.
+
+Note however, that bash ?might? eat keypresses so shortcut keys would not apply
+(like alt+space for the context menu.)
+It might be best to start with mintty.  However, mintty would not start with
+cygwin environment either.  The ?best? choice would then be:
+
+	bash -li -c "mintty -D bash -li"
+
+=================
+-1.1- quick usage
+=================
+setup.exe acts like the package manager
+
+-q: quiet, no need to select, but will still open ui
+-x: uninstall
+-P install
+
+
+==============
+-1.2- cygcheck
+==============
+-c: check
+-e: search (download from cygwin.com...?)
+-l [package]: list contents of package (or all packages if omitted) (files that were installed)
+
+
 ==========
 -2- mounts
 ==========
