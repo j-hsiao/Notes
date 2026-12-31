@@ -11,6 +11,9 @@ contents
 -2.1- GPT
 -2.1.1- Windows
 -2.1.2- Linux
+-2.1.2.1- fdisk
+-2.1.2.2- gdisk
+-2.1.2.3- mkfs
 -3- GUI
 -4- UEFI
 -4.1- Secure Boot
@@ -185,6 +188,11 @@ Other directories, usually not separate partition:
 ==================
 -2- bootable media
 ==================
+
+*NOTE* turn of secure boot, it might cause issues such as:
+	some error message about shims
+	fail to boot, something not detected...
+
 Bootable media generally means:
 =========
 -2.1- GPT
@@ -225,6 +233,91 @@ Bootable media generally means:
 =============
 -2.1.2- Linux
 =============
+partitions:
+	gparted: gui
+	fdisk: commandline
+filesystems:
+	mkfs
+
+
+===============
+-2.1.2.1- fdisk
+===============
+fdisk /dev/<device name>
+
+*NOTE*
+	+sizeSUFFIX -> gives it the proper size
+	BUT
+	+size -> gives it +1 sectors...
+*NOTE*
+	gdisk for gpt?
+
+starts a dialogue
+commands:
+	m: help
+	d: delete a partition
+	F: list free space
+	l: list partition types
+	n: add new partition
+	p: print table
+	t: change type
+	v: verify
+	i: print partition info
+	e: resize
+	T: discard (?trim?) sectors
+
+	w: write/save
+	q: quit/abort
+
+	g: new empty gpt partition table
+	G: new SGI (IRIX) partition table
+	o: new MBR (DOS) partition table
+	s: new Sun partition table
+
+===============
+-2.1.2.2- gdisk
+===============
+gdisk -l /dev/...
+	list and exist
+commands:
+	?: print menu
+
+	d: delete a partition
+	i: info about partition
+	p: display basic partition info
+	s: sort partition entries
+	l: list partition types
+	n: new partition
+	c: change gpt name of a partition
+	t: change partition type
+
+	o: clear all partition data
+
+	r: recovery/transformation menu
+	v: verify disk
+	x: enter experts' menu
+
+	q: quit/abort
+	w: write data
+	b: save partition table data to a backup file
+
+==============
+-2.1.2.3- mkfs
+==============
+mkfs has sub-scripts that are recommended interface:
+ex. mkfs.vfat, mkfs.ext4, ...
+each has its own man.
+
+mkfs generally only MAKES filesystems. It does NOT resize.
+For resizing, must use specific tools
+ex:
+	resize2fs (ext*)
+	fatresize (vfat)
+	ntfsresize (ntfs)
+
+
+
+
 
 =========
 -2.2- MBR
